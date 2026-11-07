@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>샘플링 놀이터</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --card: #ffffff; --text: #1d2330; --muted: #667085; --border: #e2e5ea;
+    --accent: #3b6ef5; --ghost: #cfd6e4; --final: #3b6ef5; --pick: #f59e0b; --cut: #c62828; --cutbg: #fdecec;
+    --seen: #7c3aed; --code: #f0f2f5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --card: #171b23; --text: #e6e9ef; --muted: #9aa3b2; --border: #2a303b;
+      --ghost: #353c4a; --final: #5b8cff; --cut: #f87171; --cutbg: #2e1515; --seen: #a78bfa; --code: #1f2430;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; line-height: 1.5; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .grid { display: grid; grid-template-columns: 360px 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .card h2 { font-size: 1.05rem; margin: 0 0 12px; }
+  label { display: block; font-size: .85rem; color: var(--muted); margin: 10px 0 4px; }
+  select, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+                     background: var(--bg); color: var(--text); font-size: .9rem; font-family: inherit; }
+  textarea { font-family: ui-monospace, Consolas, monospace; font-size: .82rem; min-height: 150px; }
+  .ctl { margin: 14px 0 0; }
+  .ctl .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .ctl .name { font-weight: 600; font-size: .92rem; }
+  .ctl .val { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent); }
+  .ctl .val.off { color: var(--muted); font-weight: 400; }
+  .ctl input[type=range] { width: 100%; margin: 4px 0 0; accent-color: var(--accent); }
+  .ctl .hint { font-size: .78rem; color: var(--muted); }
+  .step-no { display: inline-block; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #fff;
+             font-size: .75rem; text-align: center; line-height: 20px; margin-right: 6px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg);
+           color: var(--text); font-size: .85rem; cursor: pointer; font-family: inherit; }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .prompt { font-size: 1.1rem; padding: 12px 14px; background: var(--code); border-radius: 8px; margin-bottom: 12px; }
+  .prompt .next { color: var(--pick); font-weight: 700; border-bottom: 2px dashed var(--pick); padding: 0 2px; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: .82rem; margin-bottom: 14px; }
+  .flow .box { padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); }
+  .flow .box b { color: var(--accent); }
+  .flow .arrow { color: var(--muted); }
+  .rows { display: grid; grid-template-columns: auto 1fr auto auto; gap: 6px 10px; align-items: center; font-size: .9rem; }
+  .rows .hdr { font-size: .75rem; color: var(--muted); }
+  .tok { white-space: nowrap; cursor: pointer; user-select: none; }
+  .tok .seen { font-size: .7rem; color: var(--seen); border: 1px solid var(--seen); border-radius: 4px; padding: 0 4px; margin-left: 4px; }
+  .barbox { position: relative; height: 22px; background: var(--code); border-radius: 4px; overflow: hidden; min-width: 120px; }
+  .barbox .ghost { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ghost); }
+  .barbox .fin { position: absolute; left: 0; top: 5px; bottom: 5px; background: var(--final); border-radius: 2px; transition: width .15s; }
+  .barbox .cnt { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--pick); }
+  .pct { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 56px; }
+  .pct small { display: block; font-size: .72rem; color: var(--muted); }
+  .tag { font-size: .72rem; padding: 1px 6px; border-radius: 4px; white-space: nowrap; color: var(--cut); background: var(--cutbg); }
+  .row-cut .tok, .row-cut .pct { color: var(--muted); text-decoration: line-through; }
+  .row-pick .tok { color: var(--pick); font-weight: 700; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .8rem; color: var(--muted); margin-top: 12px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+  .stats { display: flex; gap: 16px; flex-wrap: wrap; font-size: .85rem; margin-top: 12px; }
+  .stats div { background: var(--code); padding: 6px 10px; border-radius: 8px; }
+  .stats b { font-variant-numeric: tabular-nums; }
+  .sample-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+  .sample-bar .out { font-size: .85rem; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+  th, td { padding: 6px 6px; border-bottom: 1px solid var(--border); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 500; }
+  .tablewrap { overflow-x: auto; }
+  details { margin-top: 4px; }
+  summary { cursor: pointer; font-weight: 600; }
+  pre { background: var(--code); padding: 12px; border-radius: 8px; overflow-x: auto; font-size: .8rem; line-height: 1.6; }
+  .note { font-size: .8rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>샘플링 놀이터</h1>
+  <p class="sub">다음 토큰 확률 분포가 설정값에 따라 어떻게 바뀌는지 보여 줍니다. 슬라이더를 움직여 보세요.</p>
+
+  <div class="grid">
+    <!-- 왼쪽: 설정 -->
+    <div>
+      <section class="card">
+        <h2>① 문장과 후보 토큰</h2>
+        <label for="scenario">예시 문장</label>
+        <select id="scenario"></select>
+        <details style="margin-top:10px">
+          <summary style="font-weight:400;font-size:.85rem">후보 토큰·로짓 직접 고치기</summary>
+          <label for="custom">한 줄에 <code>토큰, 로짓</code> · 앞 문장에 이미 나온 토큰은 끝에 <code>*</code></label>
+          <textarea id="custom" spellcheck="false"></textarea>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>② 설정값 (적용 순서대로)</h2>
+        <div class="presets">
+          <button data-preset="off">모두 끄기</button>
+          <button data-preset="greedy">Greedy</button>
+          <button data-preset="precise">정확하게</button>
+          <button data-preset="balanced">균형</button>
+          <button data-preset="creative">창의적</button>
+        </div>
+
+        <div class="ctl">
+          <div class="top"><span class="name"><span class="step-no">1</span>Repetition penalty</span><span class="val" id="v-rep"></span></div>
+          <input type="range" id="rep" min="1" max="2" step="0.05" value="1">
+          <div class="hint">이미 나온 토큰의 로짓을 깎음: 로짓 &gt; 0 이면 ÷ 값, &lt; 0 이면 × 값 (1 = 끔)</div>
+        </div>
+        <div class="ctl">
+          <div class="top"><span class="name"><span class="step-no">2</span>Temperature</span><span class="val" id="v-temp"></span></div>
+          <input type="range" id="temp" min="0" max="2" step="0.05" value="1">
+          <div class="hint">로짓 ÷ T 후 softmax. 낮으면 뾰족, 높으면 평평 (0 = greedy, 1위만)</div>
+        </div>
+        <div class="ctl">
+          <div class="top"><span class="name"><span class="step-no">3</span>Top-k</span><span class="val" id="v-topk"></span></div>
+          <input type="range" id="topk" min="0" max="12" step="1" value="0">
+          <div class="hint">확률 상위 k개만 남김 (0 = 끔)</div>
+        </div>
+        <div class="ctl">
+          <div class="top"><span class="name"><span class="step-no">4</span>Top-p (nucleus)</span><span class="val" id="v-topp"></span></div>
+          <input type="range" id="topp" min="0.05" max="1" step="0.01" value="1">
+          <div class="hint">확률 높은 순으로 누적합이 p에 처음 닿을 때까지 남김 (1 = 끔)</div>
+        </div>
+        <div class="ctl">
+          <div class="top"><span class="name"><span class="step-no">5</span>Min-p</span><span class="val" id="v-minp"></span></div>
+          <input type="range" id="minp" min="0" max="0.5" step="0.01" value="0">
+          <div class="hint">1위 확률 × min-p 보다 작은 토큰 제거 (0 = 끔)</div>
+        </div>
+        <p class="note" style="margin-top:14px">각 필터 뒤에는 남은 토큰끼리 확률을 다시 합이 1이 되도록 나눕니다(재정규화). 마지막에 이 분포에서 하나를 뽑습니다.</p>
+      </section>
+    </div>
+
+    <!-- 오른쪽: 결과 -->
+    <div>
+      <section class="card">
+        <h2>③ 다음 토큰 확률 분포</h2>
+        <div class="prompt" id="prompt"></div>
+        <div class="flow" id="flow"></div>
+
+        <div class="rows" id="rows"></div>
+        <div class="legend">
+          <span><i style="background:var(--ghost)"></i>원래 확률 (설정 적용 전, T=1)</span>
+          <span><i style="background:var(--final)"></i>최종 확률 (설정 적용 후)</span>
+          <span><i style="background:var(--pick)"></i>샘플링 결과 비율</span>
+          <span style="color:var(--seen)">이미 나옴 = repetition penalty 대상 (토큰 클릭으로 켜고 끄기)</span>
+        </div>
+        <div class="stats" id="stats"></div>
+
+        <div class="sample-bar">
+          <button class="primary" id="s1">1번 뽑기</button>
+          <button id="s100">100번 뽑기</button>
+          <button id="s1000">1000번 뽑기</button>
+          <button id="sreset">초기화</button>
+          <span class="out" id="sout"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <details>
+          <summary>단계별 계산 표 보기</summary>
+          <div class="tablewrap"><table id="table"></table></div>
+        </details>
+        <details>
+          <summary>정리: 설정값과 적용 순서</summary>
+          <pre>로짓(logit) z  ─ 모델이 후보 토큰마다 내놓는 점수
+      │
+ 1. Repetition penalty (θ)   앞에 나온 토큰만:  z > 0 → z / θ,   z &lt; 0 → z × θ
+      │
+ 2. Temperature (T)          z' = z / T          (T → 0 이면 1위만 남는 greedy)
+      │                      p_i = exp(z'_i) / Σ exp(z'_j)   ← softmax
+ 3. Top-k                    확률 상위 k개만 남김
+      │
+ 4. Top-p                    확률 내림차순 누적합이 p 이상이 되는 순간까지 남김
+      │
+ 5. Min-p                    p_i &lt; min_p × max(p) 인 토큰 제거
+      │
+ 재정규화                     남은 토큰끼리 p_i / Σ p_j
+      │
+ 샘플링                       0~1 난수 r을 뽑아 누적확률이 r을 넘는 첫 토큰 선택</pre>
+          <p class="note">순서는 Hugging Face transformers 기준입니다(penalty → temperature → top-k → top-p → min-p). llama.cpp 등은 temperature를 필터 뒤에 적용하는 등 엔진마다 순서가 조금씩 다릅니다. 순서가 바뀌면 같은 설정값이라도 남는 후보가 달라질 수 있습니다.</p>
+        </details>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>
+// ───────── 예시 데이터 (로짓은 설명용으로 만든 값) ─────────
+const SCENARIOS = [
+  { name: '커피 문장', prompt: '나는 아침에 일어나서 커피를',
+    tokens: [['마셨다', 6.2], ['마시고', 5.6], ['한 잔', 4.3], ['내렸다', 3.8], ['샀다', 3.5], ['쏟았다', 2.6],
+             ['끓였다', 2.2], ['찾았다', 1.9], ['들고', 1.7], ['좋아해서', 1.2], ['버렸다', 0.4], ['먹었다', -0.5]] },
+  { name: '동화 시작', prompt: '옛날 옛적에 한 마을에',
+    tokens: [['소년이', 4.1], ['할머니가', 3.9], ['착한', 3.6], ['작은', 3.4], ['왕이', 3.0], ['용이', 2.7],
+             ['마법사가', 2.5], ['고양이가', 2.3], ['이상한', 1.8], ['로봇이', 1.0], ['외계인이', 0.6], ['비가', -0.2]] },
+  { name: '반복 문장 (penalty 실험)', prompt: '고양이는 귀엽다. 고양이는 정말',
+    tokens: [['귀엽다', 6.0, true], ['귀여워', 4.8], ['사랑스럽다', 4.2], ['고양이는', 3.5, true], ['예쁘다', 3.3],
+             ['똑똑하다', 2.9], ['신기하다', 2.4], ['정말', 2.0, true], ['게으르다', 1.6], ['조용하다', 1.1],
+             ['무섭다', 0.3], ['졸리다', -1.0]] },
+  { name: '수학 문제 (정답 하나)', prompt: '2 + 3 =',
+    tokens: [['5', 9.0], ['6', 4.0], ['4', 3.6], ['five', 2.5], ['3', 2.0], ['다섯', 1.8],
+             ['?', 1.2], ['23', 0.8], ['8', 0.5], ['1', 0.0], ['7', -0.4], ['0', -1.0]] },
+];
+
+const PRESETS = {
+  off:      { rep: 1,   temp: 1,   topk: 0,  topp: 1,    minp: 0 },
+  greedy:   { rep: 1,   temp: 0,   topk: 0,  topp: 1,    minp: 0 },
+  precise:  { rep: 1.1, temp: 0.3, topk: 20, topp: 0.8,  minp: 0 },
+  balanced: { rep: 1.1, temp: 0.7, topk: 20, topp: 0.9,  minp: 0.05 },
+  creative: { rep: 1.0, temp: 1.3, topk: 0,  topp: 0.95, minp: 0.02 },
+};
+
+// ───────── 계산 ─────────
+// 살아 있는(alive) 토큰끼리만 softmax → 재정규화된 확률
+function softmax(z, alive) {
+  let m = -Infinity;
+  z.forEach((v, i) => { if (alive[i] && v > m) m = v; });
+  const e = z.map((v, i) => alive[i] ? Math.exp(v - m) : 0);
+  const s = e.reduce((a, b) => a + b, 0);
+  return e.map(v => v / s);
+}
+
+function runPipeline(tokens, s) {
+  const n = tokens.length;
+  const all = Array(n).fill(true);
+  const alive = Array(n).fill(true);
+  const reason = Array(n).fill('');
+  const kill = (i, why) => { alive[i] = false; reason[i] = why; };
+  const order = p => [...Array(n).keys()].filter(i => alive[i]).sort((a, b) => p[b] - p[a]);
+  const flow = [];
+
+  const z0 = tokens.map(t => t.logit);
+  const p0 = softmax(z0, all);
+  flow.push(['원래', n]);
+
+  // 1. Repetition penalty
+  const z1 = z0.map((v, i) => (tokens[i].seen && s.rep !== 1) ? (v > 0 ? v / s.rep : v * s.rep) : v);
+  flow.push(['penalty', n]);
+
+  // 2. Temperature
+  let z2, p2;
+  if (s.temp === 0) {                                  // greedy: 1위만 남김
+    const best = z1.indexOf(Math.max(...z1));
+    z2 = z1.slice();
+    z1.forEach((_, i) => { if (i !== best) kill(i, 'greedy'); });
+    p2 = softmax(z2, alive);
+  } else {
+    z2 = z1.map(v => v / s.temp);
+    p2 = softmax(z2, all);
+  }
+  flow.push(['temperature', alive.filter(Boolean).length]);
+
+  // 3. Top-k
+  if (s.topk > 0) order(p2).slice(s.topk).forEach(i => kill(i, 'top-k'));
+  flow.push(['top-k', alive.filter(Boolean).length]);
+
+  // 4. Top-p (남은 토큰끼리 재정규화한 확률로 누적)
+  const p3 = softmax(z2, alive);
+  if (s.topp < 1) {
+    let cum = 0, done = false;
+    for (const i of order(p3)) {
+      if (done) kill(i, 'top-p');
+      else { cum += p3[i]; if (cum >= s.topp - 1e-12) done = true; }
+    }
+  }
+  flow.push(['top-p', alive.filter(Boolean).length]);
+
+  // 5. Min-p
+  const p4 = softmax(z2, alive);
+  if (s.minp > 0) {
+    const max = Math.max(...p4);
+    p4.forEach((p, i) => { if (alive[i] && p < s.minp * max) kill(i, 'min-p'); });
+  }
+  flow.push(['min-p', alive.filter(Boolean).length]);
+
+  const pf = softmax(z2, alive);
+  return { z0, z1, z2, p0, p2, p3, p4, pf, alive, reason, flow };
+}
+
+// ───────── 화면 ─────────
+const $ = id => document.getElementById(id);
+const pct = p => (p * 100 >= 10 ? (p * 100).toFixed(1) : (p * 100).toFixed(2)) + '%';
+let tokens = [];
+let prompt = '';
+let counts = [], total = 0, lastPick = -1;
+
+function settings() {
+  return { rep: +$('rep').value, temp: +$('temp').value, topk: +$('topk').value,
+           topp: +$('topp').value, minp: +$('minp').value };
+}
+
+function loadScenario(idx) {
+  const sc = SCENARIOS[idx];
+  prompt = sc.prompt;
+  tokens = sc.tokens.map(([t, logit, seen]) => ({ t, logit, seen: !!seen }));
+  syncTextarea();
+  resetSamples();
+}
+
+function syncTextarea() {
+  $('custom').value = tokens.map(x => `${x.t}, ${x.logit}${x.seen ? ' *' : ''}`).join('\n');
+}
+
+function parseTextarea() {
+  const out = [];
+  for (const line of $('custom').value.split('\n')) {
+    const m = line.match(/^\s*(.+?)\s*,\s*(-?\d+(?:\.\d+)?)\s*(\*)?\s*$/);
+    if (m) out.push({ t: m[1], logit: +m[2], seen: !!m[3] });
+  }
+  if (out.length) { tokens = out; resetSamples(); }
+}
+
+function resetSamples() {
+  counts = Array(tokens.length).fill(0); total = 0; lastPick = -1;
+  $('sout').textContent = '';
+  $('topk').max = tokens.length;
+  render();
+}
+
+function render() {
+  const s = settings();
+  $('v-rep').textContent = s.rep === 1 ? '끔' : s.rep.toFixed(2);
+  $('v-rep').className = 'val' + (s.rep === 1 ? ' off' : '');
+  $('v-temp').textContent = s.temp === 0 ? '0 (greedy)' : s.temp.toFixed(2);
+  $('v-temp').className = 'val';
+  $('v-topk').textContent = s.topk === 0 ? '끔' : s.topk;
+  $('v-topk').className = 'val' + (s.topk === 0 ? ' off' : '');
+  $('v-topp').textContent = s.topp >= 1 ? '끔' : s.topp.toFixed(2);
+  $('v-topp').className = 'val' + (s.topp >= 1 ? ' off' : '');
+  $('v-minp').textContent = s.minp === 0 ? '끔' : s.minp.toFixed(2);
+  $('v-minp').className = 'val' + (s.minp === 0 ? ' off' : '');
+
+  const r = runPipeline(tokens, s);
+  const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+  $('prompt').innerHTML = `${esc(prompt)} <span class="next">${lastPick >= 0 ? esc(tokens[lastPick].t) : '___'}</span>`;
+
+  $('flow').innerHTML = r.flow.map(([name, cnt], i) =>
+    `${i ? '<span class="arrow">→</span>' : ''}<span class="box">${name} <b>${cnt}</b>개</span>`).join('') +
+    '<span class="arrow">→</span><span class="box">샘플링</span>';
+
+  // 원래 확률 순서로 표시
+  const idx = [...tokens.keys()].sort((a, b) => r.p0[b] - r.p0[a]);
+  const maxP = Math.max(...r.pf, ...r.p0);
+  const w = p => (p / maxP * 100) + '%';
+  let html = '<span class="hdr">토큰</span><span class="hdr">확률</span><span class="hdr" style="text-align:right">최종 (원래)</span><span class="hdr"></span>';
+  for (const i of idx) {
+    const cut = !r.alive[i];
+    const cls = cut ? 'row-cut' : (i === lastPick ? 'row-pick' : '');
+    const share = total ? counts[i] / total : 0;
+    html += `
+      <span class="tok ${cls}" data-i="${i}" title="클릭: '이미 나옴' 표시 켜기/끄기">${esc(tokens[i].t)}${tokens[i].seen ? '<span class="seen">이미 나옴</span>' : ''}</span>
+      <div class="barbox ${cls}">
+        <div class="ghost" style="width:${w(r.p0[i])}"></div>
+        <div class="fin" style="width:${w(r.pf[i])}"></div>
+        ${total ? `<div class="cnt" style="left:calc(${w(share)} - 1px)" title="샘플 ${counts[i]}회"></div>` : ''}
+      </div>
+      <span class="pct ${cls}">${pct(r.pf[i])}<small>${pct(r.p0[i])}${total ? ` · ${counts[i]}회` : ''}</small></span>
+      <span>${cut ? `<span class="tag">${r.reason[i]} 제외</span>` : ''}</span>`;
+  }
+  $('rows').innerHTML = html;
+  $('rows').querySelectorAll('.tok').forEach(el => el.addEventListener('click', () => {
+    const i = +el.dataset.i; tokens[i].seen = !tokens[i].seen; syncTextarea(); resetSamples();
+  }));
+
+  // 통계
+  const ent = p => -p.reduce((a, v) => a + (v > 0 ? v * Math.log2(v) : 0), 0);
+  const top = Math.max(...r.pf);
+  $('stats').innerHTML = `
+    <div>남은 후보 <b>${r.alive.filter(Boolean).length}</b> / ${tokens.length}개</div>
+    <div>1위 확률 <b>${pct(top)}</b> (원래 ${pct(Math.max(...r.p0))})</div>
+    <div>엔트로피 <b>${ent(r.pf).toFixed(2)}</b> bit (원래 ${ent(r.p0).toFixed(2)}) · 높을수록 다양</div>`;
+
+  // 단계별 표
+  const f = v => v.toFixed(2);
+  let t = `<tr><th>토큰</th><th>로짓 z</th><th>① penalty 후</th><th>② ÷T</th><th>softmax</th>
+           <th>③ top-k 후</th><th>④ top-p 후</th><th>최종</th><th>상태</th></tr>`;
+  for (const i of idx) {
+    t += `<tr><td>${esc(tokens[i].t)}${tokens[i].seen ? ' *' : ''}</td><td>${f(r.z0[i])}</td><td>${f(r.z1[i])}</td>
+      <td>${s.temp === 0 ? '—' : f(r.z2[i])}</td><td>${pct(r.p2[i])}</td><td>${pct(r.p3[i])}</td>
+      <td>${pct(r.p4[i])}</td><td><b>${pct(r.pf[i])}</b></td><td>${r.alive[i] ? '남음' : r.reason[i] + ' 제외'}</td></tr>`;
+  }
+  $('table').innerHTML = t;
+  return r;
+}
+
+function sample(times) {
+  const r = runPipeline(tokens, settings());
+  for (let k = 0; k < times; k++) {
+    let x = Math.random(), pick = r.pf.length - 1;
+    for (let i = 0; i < r.pf.length; i++) { x -= r.pf[i]; if (x < 0) { pick = i; break; } }
+    counts[pick]++; total++; lastPick = pick;
+  }
+  $('sout').textContent = times === 1 ? `뽑힘: "${tokens[lastPick].t}" (누적 ${total}회)` : `누적 ${total}회 샘플링 · 주황 선 = 실제로 뽑힌 비율`;
+  render();
+}
+
+// ───────── 이벤트 ─────────
+$('scenario').innerHTML = SCENARIOS.map((s, i) => `<option value="${i}">${s.name} — "${s.prompt}"</option>`).join('');
+$('scenario').addEventListener('change', e => loadScenario(+e.target.value));
+$('custom').addEventListener('input', parseTextarea);
+['rep', 'temp', 'topk', 'topp', 'minp'].forEach(id => $(id).addEventListener('input', resetSamples));
+document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+  const p = PRESETS[b.dataset.preset];
+  for (const k in p) $(k).value = p[k];
+  resetSamples();
+}));
+$('s1').addEventListener('click', () => sample(1));
+$('s100').addEventListener('click', () => sample(100));
+$('s1000').addEventListener('click', () => sample(1000));
+$('sreset').addEventListener('click', resetSamples);
+
+loadScenario(0);
+</script>
+</body>
+</html>

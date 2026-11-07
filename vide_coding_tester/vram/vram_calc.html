@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VRAM 계산기</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --card: #ffffff; --text: #1d2330; --muted: #667085; --border: #e2e5ea;
+    --accent: #3b6ef5; --w: #3b6ef5; --kv: #f59e0b; --oh: #a0a7b4;
+    --ok: #15803d; --okbg: #e7f6ec; --bad: #c62828; --badbg: #fdecec; --code: #f0f2f5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --card: #171b23; --text: #e6e9ef; --muted: #9aa3b2; --border: #2a303b;
+      --okbg: #0f2a19; --badbg: #2e1515; --ok: #4ade80; --bad: #f87171; --code: #1f2430;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; line-height: 1.5; }
+  main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+  .card h2 { font-size: 1.05rem; margin: 0 0 12px; }
+  label { display: block; font-size: .85rem; color: var(--muted); margin: 10px 0 4px; }
+  label code { color: var(--text); }
+  input, select { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+                  background: var(--bg); color: var(--text); font-size: .95rem; }
+  input[type=checkbox] { width: auto; margin-right: 6px; }
+  input[type=file] { padding: 6px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .check { display: flex; align-items: center; margin-top: 12px; font-size: .9rem; }
+  .msg { font-size: .85rem; padding: 8px 10px; border-radius: 8px; margin-top: 10px; display: none; }
+  .msg.show { display: block; }
+  .msg.warn { background: var(--badbg); color: var(--bad); }
+  .msg.info { background: var(--okbg); color: var(--ok); }
+  .result { margin-top: 16px; }
+  .verdict { font-size: 1.3rem; font-weight: 700; padding: 14px 16px; border-radius: 10px; margin-bottom: 16px; }
+  .verdict.ok { background: var(--okbg); color: var(--ok); }
+  .verdict.bad { background: var(--badbg); color: var(--bad); }
+  .verdict small { display: block; font-size: .9rem; font-weight: 400; margin-top: 2px; }
+  .bar-wrap { position: relative; margin: 8px 0 30px; }
+  .bar { display: flex; height: 28px; border-radius: 6px; overflow: hidden; background: var(--code); }
+  .bar div { height: 100%; }
+  .gpu-line { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--text); }
+  .gpu-line span { position: absolute; top: 40px; transform: translateX(-50%); font-size: .75rem; white-space: nowrap; color: var(--muted); }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .85rem; color: var(--muted); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: .93rem; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.total td { font-weight: 700; border-bottom: none; }
+  details { margin-top: 16px; }
+  summary { cursor: pointer; font-weight: 600; }
+  pre { background: var(--code); padding: 12px; border-radius: 8px; overflow-x: auto; font-size: .82rem; }
+  .note { font-size: .8rem; color: var(--muted); margin-top: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>VRAM 계산기</h1>
+  <p class="sub">config.json의 모델 정보로 이 GPU에 모델이 올라가는지 계산합니다.</p>
+
+  <div class="grid">
+    <!-- 모델 정보 -->
+    <section class="card">
+      <h2>① 모델 정보 (config.json)</h2>
+      <label for="modelSelect">data/ 폴더의 모델</label>
+      <select id="modelSelect"></select>
+      <label for="fileInput">또는 config.json 파일 직접 선택</label>
+      <input type="file" id="fileInput" accept=".json,application/json">
+      <div id="loadMsg" class="msg"></div>
+
+      <div class="row">
+        <div><label for="hidden_size"><code>hidden_size</code></label><input type="number" id="hidden_size" min="1"></div>
+        <div><label for="intermediate_size"><code>intermediate_size</code></label><input type="number" id="intermediate_size" min="1"></div>
+        <div><label for="num_hidden_layers"><code>num_hidden_layers</code></label><input type="number" id="num_hidden_layers" min="1"></div>
+        <div><label for="vocab_size"><code>vocab_size</code></label><input type="number" id="vocab_size" min="1"></div>
+        <div><label for="num_attention_heads"><code>num_attention_heads</code></label><input type="number" id="num_attention_heads" min="1"></div>
+        <div><label for="num_key_value_heads"><code>num_key_value_heads</code></label><input type="number" id="num_key_value_heads" min="1"></div>
+        <div><label for="head_dim"><code>head_dim</code> (비우면 자동)</label><input type="number" id="head_dim" min="1" placeholder="hidden ÷ heads"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="tie_word_embeddings"><code>tie_word_embeddings</code>&nbsp;(임베딩·lm_head 공유)</label>
+    </section>
+
+    <!-- 실행 조건 -->
+    <section class="card">
+      <h2>② 실행 조건</h2>
+      <label for="gpuPreset">GPU</label>
+      <select id="gpuPreset">
+        <option value="8">8 GB (RTX 4060 등)</option>
+        <option value="12">12 GB (RTX 3060 / 4070 등)</option>
+        <option value="16">16 GB (RTX 4080 / T4 등)</option>
+        <option value="24" selected>24 GB (RTX 3090 / 4090 등)</option>
+        <option value="32">32 GB (RTX 5090 등)</option>
+        <option value="48">48 GB (A6000 / L40S 등)</option>
+        <option value="80">80 GB (A100 / H100 등)</option>
+        <option value="custom">직접 입력</option>
+      </select>
+      <label for="gpuGiB">GPU VRAM (GB)</label>
+      <input type="number" id="gpuGiB" min="1" step="1" value="24">
+
+      <div class="row">
+        <div>
+          <label for="weightPrec">가중치 정밀도</label>
+          <select id="weightPrec">
+            <option value="4">fp32 (4바이트)</option>
+            <option value="2" selected>bf16 / fp16 (2바이트)</option>
+            <option value="1">int8 (1바이트)</option>
+            <option value="0.5">int4 (0.5바이트)</option>
+          </select>
+        </div>
+        <div>
+          <label for="kvPrec">KV 캐시 정밀도</label>
+          <select id="kvPrec">
+            <option value="4">fp32 (4바이트)</option>
+            <option value="2" selected>bf16 / fp16 (2바이트)</option>
+            <option value="1">int8 (1바이트)</option>
+          </select>
+        </div>
+        <div><label for="context">컨텍스트 길이 (토큰)</label><input type="number" id="context" min="1" value="4096"></div>
+        <div><label for="batch">배치 크기</label><input type="number" id="batch" min="1" value="1"></div>
+      </div>
+      <label for="overhead">기타 오버헤드 (가중치+KV 대비 %)</label>
+      <input type="number" id="overhead" min="0" max="200" value="20">
+    </section>
+  </div>
+
+  <!-- 결과 -->
+  <section class="card result">
+    <h2>③ 결과</h2>
+    <div id="verdict" class="verdict"></div>
+
+    <div class="bar-wrap">
+      <div class="bar" id="bar">
+        <div id="barW" style="background:var(--w)"></div>
+        <div id="barKV" style="background:var(--kv)"></div>
+        <div id="barOH" style="background:var(--oh)"></div>
+      </div>
+      <div class="gpu-line" id="gpuLine"><span id="gpuLabel"></span></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--w)"></i>가중치</span>
+      <span><i style="background:var(--kv)"></i>KV 캐시</span>
+      <span><i style="background:var(--oh)"></i>오버헤드</span>
+      <span>│ 세로선 = GPU VRAM</span>
+    </div>
+
+    <table>
+      <tbody id="breakdown"></tbody>
+    </table>
+
+    <details>
+      <summary>계산 과정 보기</summary>
+      <pre id="detail"></pre>
+    </details>
+
+    <p class="note">
+      · 단위 GB는 GPU 표기에 맞춰 1024³ 바이트(GiB) 기준입니다.<br>
+      · Dense 트랜스포머(Qwen, Llama 등) 기준입니다. MoE 모델이나 정규화 층·bias 같은 아주 작은 파라미터(전체의 0.01% 미만)는 계산에서 뺐습니다.<br>
+      · 오버헤드(activation, CUDA 컨텍스트 등)는 경험치이며 실제 사용량은 실행 환경에 따라 다릅니다.
+    </p>
+  </section>
+</main>
+
+<script>
+// CALC-START
+const GiB = 1024 ** 3;
+
+function computeVram(cfg, opt) {
+  const h = cfg.hidden_size;
+  const I = cfg.intermediate_size;
+  const L = cfg.num_hidden_layers;
+  const nh = cfg.num_attention_heads;
+  const kvh = cfg.num_key_value_heads || nh;           // 없으면 GQA 미사용 (= heads)
+  const V = cfg.vocab_size;
+  const headDim = cfg.head_dim || h / nh;
+
+  // 1. 파라미터 수
+  const qOut = nh * headDim;                            // Q 출력 크기
+  const kvOut = kvh * headDim;                          // K, V 출력 크기 (GQA)
+  const attn = h * qOut + h * kvOut * 2 + qOut * h;     // Q + K + V + O
+  const mlp = h * I * 3;                                // gate + up + down
+  const perLayer = attn + mlp;
+  const layers = perLayer * L;
+  const embed = V * h;
+  const lmHead = cfg.tie_word_embeddings ? 0 : V * h;
+  const params = layers + embed + lmHead;
+
+  // 2. 가중치 메모리
+  const weight = params * opt.weightBytes;
+
+  // 3. KV 캐시
+  const kvPerToken = 2 * L * kvh * headDim * opt.kvBytes;
+  const kv = kvPerToken * opt.context * opt.batch;
+
+  // 4. 오버헤드
+  const overhead = (weight + kv) * opt.overheadRatio;
+
+  // 판정
+  const total = weight + kv + overhead;
+  const gpu = opt.gpuGiB * GiB;
+  const maxContext = Math.max(0, Math.floor((gpu / (1 + opt.overheadRatio) - weight) / (kvPerToken * opt.batch)));
+
+  return { headDim, qOut, kvOut, attn, mlp, perLayer, layers, embed, lmHead, params,
+           weight, kvPerToken, kv, overhead, total, gpu, fits: total <= gpu, maxContext };
+}
+// CALC-END
+
+const $ = id => document.getElementById(id);
+const CFG_FIELDS = ['hidden_size', 'intermediate_size', 'num_hidden_layers', 'vocab_size',
+                    'num_attention_heads', 'num_key_value_heads', 'head_dim'];
+const fmtInt = n => Math.round(n).toLocaleString('ko-KR');
+const fmtGiB = b => (b / GiB).toFixed(2) + ' GB';
+const fmtB = n => (n / 1e9).toFixed(2) + 'B';
+
+// HTML을 더블클릭(file://)으로 열면 브라우저가 data/ 읽기를 막으므로 쓰는 예비 사본
+// (data/Qwen2.5-7B/config.json에서 계산에 필요한 값만 복사)
+const BUILTIN = {
+  'Qwen2.5-7B': {
+    hidden_size: 3584, intermediate_size: 18944, num_hidden_layers: 28, vocab_size: 152064,
+    num_attention_heads: 28, num_key_value_heads: 4, tie_word_embeddings: false, torch_dtype: 'bfloat16',
+  },
+};
+
+function showMsg(text, kind) {
+  const m = $('loadMsg');
+  m.textContent = text;
+  m.className = 'msg show ' + kind;
+}
+
+function applyConfig(raw, sourceName) {
+  const cfg = raw.text_config ? { ...raw, ...raw.text_config } : raw;  // 멀티모달 모델 대응
+  const missing = [];
+  for (const f of CFG_FIELDS) {
+    if (cfg[f] != null) $(f).value = cfg[f];
+    else { $(f).value = ''; if (f !== 'head_dim' && f !== 'num_key_value_heads') missing.push(f); }
+  }
+  $('tie_word_embeddings').checked = !!cfg.tie_word_embeddings;
+  const dtype = cfg.torch_dtype || cfg.dtype;
+  if (dtype === 'float32') $('weightPrec').value = '4';
+  else if (dtype === 'bfloat16' || dtype === 'float16') $('weightPrec').value = '2';
+  if (missing.length) showMsg(`${sourceName}: ${missing.join(', ')} 값이 없습니다. 직접 입력하세요.`, 'warn');
+  else showMsg(`${sourceName} 불러옴 (dtype: ${dtype || '알 수 없음'})`, 'info');
+  render();
+}
+
+async function listModels() {
+  try {
+    const res = await fetch('data/');
+    if (!res.ok) return [];
+    const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+    // 서버마다 링크 형식이 달라서("Qwen/", "/data/Qwen/") 마지막 폴더 이름만 꺼냄
+    const names = [...doc.querySelectorAll('a')]
+      .map(a => decodeURIComponent(a.getAttribute('href') || ''))
+      .filter(h => h.endsWith('/') && !h.includes('://'))
+      .map(h => h.replace(/\/$/, '').split('/').pop())
+      .filter(n => n && !n.startsWith('.') && n !== 'data');
+    return [...new Set(names)];
+  } catch { return []; }
+}
+
+async function loadModel(name) {
+  try {
+    const res = await fetch(`data/${encodeURIComponent(name)}/config.json`);
+    if (!res.ok) throw new Error(res.status);
+    applyConfig(await res.json(), name);
+  } catch {
+    if (BUILTIN[name]) {
+      applyConfig(BUILTIN[name], name);
+      showMsg(`${name}: 파일로 직접 열어서 data/ 를 읽을 수 없어 내장 사본을 사용합니다. `
+            + 'data/ 의 다른 모델을 쓰려면 vram 폴더에서 "npx http-server -p 8000" 실행 후 '
+            + 'http://localhost:8000/vram_calc.html 로 열거나, 위에서 config.json 파일을 직접 선택하세요.', 'warn');
+      return;
+    }
+    showMsg('config.json을 읽지 못했습니다. HTML을 더블클릭해서 열었다면 vram 폴더에서 '
+          + '"npx http-server -p 8000" 실행 후 http://localhost:8000/vram_calc.html 로 열거나, '
+          + '위에서 config.json 파일을 직접 선택하세요.', 'warn');
+  }
+}
+
+function readOptions() {
+  return {
+    gpuGiB: +$('gpuGiB').value || 0,
+    weightBytes: +$('weightPrec').value,
+    kvBytes: +$('kvPrec').value,
+    context: Math.max(1, +$('context').value || 1),
+    batch: Math.max(1, +$('batch').value || 1),
+    overheadRatio: (+$('overhead').value || 0) / 100,
+  };
+}
+
+function readConfig() {
+  const cfg = {};
+  for (const f of CFG_FIELDS) cfg[f] = $(f).value === '' ? null : +$(f).value;
+  cfg.tie_word_embeddings = $('tie_word_embeddings').checked;
+  return cfg;
+}
+
+function render() {
+  const cfg = readConfig();
+  const need = ['hidden_size', 'intermediate_size', 'num_hidden_layers', 'vocab_size', 'num_attention_heads'];
+  if (need.some(f => !cfg[f])) {
+    $('verdict').className = 'verdict';
+    $('verdict').textContent = '모델 정보를 입력하거나 불러오세요.';
+    $('breakdown').innerHTML = ''; $('detail').textContent = '';
+    return;
+  }
+  const opt = readOptions();
+  const r = computeVram(cfg, opt);
+
+  // 판정
+  const diff = Math.abs(r.gpu - r.total);
+  $('verdict').className = 'verdict ' + (r.fits ? 'ok' : 'bad');
+  $('verdict').innerHTML = r.fits
+    ? `✅ 올라갑니다 <small>필요 ${fmtGiB(r.total)} / GPU ${opt.gpuGiB} GB · 여유 ${fmtGiB(diff)}</small>`
+    : `❌ 올라가지 않습니다 <small>필요 ${fmtGiB(r.total)} / GPU ${opt.gpuGiB} GB · ${fmtGiB(diff)} 부족</small>`;
+
+  // 막대
+  const scale = Math.max(r.total, r.gpu) * 1.05;
+  $('barW').style.width = (r.weight / scale * 100) + '%';
+  $('barKV').style.width = (r.kv / scale * 100) + '%';
+  $('barOH').style.width = (r.overhead / scale * 100) + '%';
+  $('gpuLine').style.left = (r.gpu / scale * 100) + '%';
+  $('gpuLabel').textContent = `GPU ${opt.gpuGiB} GB`;
+
+  // 표
+  const maxCtxText = r.maxContext > 0 ? `${fmtInt(r.maxContext)} 토큰` : '가중치만으로 초과';
+  $('breakdown').innerHTML = `
+    <tr><td>파라미터 수</td><td class="num">${fmtInt(r.params)} (${fmtB(r.params)})</td></tr>
+    <tr><td>가중치 메모리 (파라미터 × ${opt.weightBytes}바이트)</td><td class="num">${fmtGiB(r.weight)}</td></tr>
+    <tr><td>KV 캐시 (${fmtInt(opt.context)} 토큰 × 배치 ${opt.batch})</td><td class="num">${fmtGiB(r.kv)}</td></tr>
+    <tr><td>오버헤드 (${Math.round(opt.overheadRatio * 100)}%)</td><td class="num">${fmtGiB(r.overhead)}</td></tr>
+    <tr class="total"><td>합계</td><td class="num">${fmtGiB(r.total)}</td></tr>
+    <tr><td style="color:var(--muted)">이 GPU에서 가능한 최대 컨텍스트 (배치 ${opt.batch})</td><td class="num" style="color:var(--muted)">${maxCtxText}</td></tr>`;
+
+  // 계산 과정
+  const h = cfg.hidden_size, kvh = cfg.num_key_value_heads || cfg.num_attention_heads;
+  $('detail').textContent =
+`head_dim = ${cfg.head_dim ? 'config 값' : `${h} ÷ ${cfg.num_attention_heads}`} = ${r.headDim}
+
+[레이어 1개]
+  Q = ${h} × ${r.qOut}               = ${fmtInt(h * r.qOut)}
+  K = ${h} × ${r.kvOut} (${kvh}헤드)       = ${fmtInt(h * r.kvOut)}
+  V = ${h} × ${r.kvOut}               = ${fmtInt(h * r.kvOut)}
+  O = ${r.qOut} × ${h}               = ${fmtInt(r.qOut * h)}
+  Attention 합계                   = ${fmtInt(r.attn)}
+  MLP = ${h} × ${cfg.intermediate_size} × 3      = ${fmtInt(r.mlp)}
+  레이어 1개                        = ${fmtInt(r.perLayer)}
+
+[모델 전체]
+  레이어 × ${cfg.num_hidden_layers}                     = ${fmtInt(r.layers)}
+  임베딩 ${cfg.vocab_size} × ${h}         = ${fmtInt(r.embed)}
+  lm_head ${cfg.tie_word_embeddings ? '(tie=true, 공유라 0)' : `${h} × ${cfg.vocab_size}`}        = ${fmtInt(r.lmHead)}
+  파라미터 합계                     = ${fmtInt(r.params)}
+
+[메모리]
+  가중치 = ${fmtInt(r.params)} × ${opt.weightBytes}바이트 = ${fmtGiB(r.weight)}
+  KV/토큰 = 2 × ${cfg.num_hidden_layers} × ${kvh} × ${r.headDim} × ${opt.kvBytes}바이트 = ${fmtInt(r.kvPerToken)} 바이트
+  KV 캐시 = ${fmtInt(r.kvPerToken)} × ${opt.context} × ${opt.batch} = ${fmtGiB(r.kv)}
+  오버헤드 = (가중치 + KV) × ${opt.overheadRatio} = ${fmtGiB(r.overhead)}
+  합계 = ${fmtGiB(r.total)}`;
+}
+
+// 이벤트
+$('gpuPreset').addEventListener('change', e => {
+  if (e.target.value !== 'custom') $('gpuGiB').value = e.target.value;
+  render();
+});
+$('gpuGiB').addEventListener('input', () => {
+  const v = $('gpuGiB').value;
+  $('gpuPreset').value = [...$('gpuPreset').options].some(o => o.value === v) ? v : 'custom';
+  render();
+});
+document.querySelectorAll('input:not(#gpuGiB):not([type=file]), select:not(#gpuPreset):not(#modelSelect)')
+  .forEach(el => el.addEventListener('input', render));
+$('modelSelect').addEventListener('change', e => loadModel(e.target.value));
+$('fileInput').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  file.text().then(t => {
+    try { applyConfig(JSON.parse(t), file.name); }
+    catch { showMsg('JSON 파일을 읽지 못했습니다.', 'warn'); }
+  });
+});
+
+// 시작: data/ 폴더 목록을 읽고 첫 모델 불러오기
+(async () => {
+  let models = await listModels();
+  if (!models.length) models = ['Qwen2.5-7B'];
+  $('modelSelect').innerHTML = models.map(m => `<option value="${m}">${m}</option>`).join('');
+  await loadModel(models[0]);
+  render();
+})();
+</script>
+</body>
+</html>
