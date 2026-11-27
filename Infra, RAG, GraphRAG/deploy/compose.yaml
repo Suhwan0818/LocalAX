@@ -1,0 +1,48 @@
+# M6 ex01_container_check가 검사하는 배포 파일: vLLM 엔진 + 게이트웨이 (Linux, Docker, NVIDIA Container Toolkit 전제)
+# RunPod Pod 안에서는 Docker를 쓸 수 없음 → 이 파일은 ex01_container_check의 검사 대상으로만 쓰고, 실제 기동은 Docker가 있는 Linux GPU 서버에서
+# 이미지 태그는 예시, 실제 배포에서는 공식 릴리스를 확인하고 digest로 고정 권장
+name: axlab-serving
+services:
+  vllm:
+    image: vllm/vllm-openai:v0.30.0          # latest 금지: 재현과 롤백을 위해 태그(또는 @sha256 digest) 고정
+    command:
+      - --model=/models/Qwen3-4B-Instruct-2507
+      - --served-model-name=local-llm
+      - --gpu-memory-utilization=0.85
+      - --max-model-len=8192
+      - --max-num-seqs=64
+    environment:
+      HF_HUB_OFFLINE: "1"                     # 폐쇄망: 허브 접속 시도 자체를 막음
+      VLLM_NO_USAGE_STATS: "1"
+    volumes:
+      - /srv/models:/models:ro                # 가중치는 이미지에 굽지 않고 볼륨으로(이미지 교체와 모델 교체 분리)
+    ipc: host                                 # PyTorch 공유 메모리(또는 shm_size: 8g)
+    ports: ["127.0.0.1:8000:8000"]            # 외부 직접 노출 금지 — 게이트웨이만 공개
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 60                             # 첫 기동(가중치 적재, CUDA graph 캡처) 최대 10분 허용
+    restart: unless-stopped
+  gateway:
+    build:
+      context: ..                             # week5 폴더(도우미 모듈, 게이트웨이 파일 포함)
+      dockerfile: deploy/gateway/Dockerfile
+      args:
+        GATEWAY_FILE: ex02_fastapi_stream_q.py   # TODO를 채운 q 파일, 정답 파일이면 ex02_fastapi_stream_sol.py
+    environment:
+      UPSTREAMS: "http://vllm:8000/v1"
+      MAX_CONCURRENCY: "32"
+      TIMEOUT_SEC: "60"
+    ports: ["8090:8090"]
+    depends_on:
+      vllm:
+        condition: service_healthy
+    restart: unless-stopped

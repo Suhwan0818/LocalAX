@@ -1,0 +1,946 @@
+{
+ "entities": [
+  {
+   "name": "HB-Arm 7",
+   "type": "제품"
+  },
+  {
+   "name": "HB-Charge",
+   "type": "제품"
+  },
+  {
+   "name": "HB-Cloud",
+   "type": "제품"
+  },
+  {
+   "name": "HB-Eye 3",
+   "type": "제품"
+  },
+  {
+   "name": "HB-Gripper",
+   "type": "제품"
+  },
+  {
+   "name": "HB-Lift",
+   "type": "제품"
+  },
+  {
+   "name": "HB-Mover",
+   "type": "제품"
+  },
+  {
+   "name": "HB-Voice",
+   "type": "제품"
+  },
+  {
+   "name": "LFP 배터리 팩",
+   "type": "부품"
+  },
+  {
+   "name": "강태호",
+   "type": "사람"
+  },
+  {
+   "name": "고객지원팀",
+   "type": "팀"
+  },
+  {
+   "name": "고속 충전 모듈",
+   "type": "부품"
+  },
+  {
+   "name": "그린물류",
+   "type": "기업"
+  },
+  {
+   "name": "김민재",
+   "type": "사람"
+  },
+  {
+   "name": "네뷸라 프로젝트",
+   "type": "프로젝트"
+  },
+  {
+   "name": "넷브릿지",
+   "type": "기업"
+  },
+  {
+   "name": "노은채",
+   "type": "사람"
+  },
+  {
+   "name": "누리식품",
+   "type": "기업"
+  },
+  {
+   "name": "니덴정밀",
+   "type": "기업"
+  },
+  {
+   "name": "대구",
+   "type": "도시"
+  },
+  {
+   "name": "대만",
+   "type": "국가"
+  },
+  {
+   "name": "대성자동차",
+   "type": "기업"
+  },
+  {
+   "name": "대전",
+   "type": "도시"
+  },
+  {
+   "name": "데이터팀",
+   "type": "팀"
+  },
+  {
+   "name": "독일",
+   "type": "국가"
+  },
+  {
+   "name": "로봇설계팀",
+   "type": "팀"
+  },
+  {
+   "name": "루나 프로젝트",
+   "type": "프로젝트"
+  },
+  {
+   "name": "류세영",
+   "type": "사람"
+  },
+  {
+   "name": "마이크 어레이",
+   "type": "부품"
+  },
+  {
+   "name": "문재석",
+   "type": "사람"
+  },
+  {
+   "name": "미국",
+   "type": "국가"
+  },
+  {
+   "name": "미래전자",
+   "type": "기업"
+  },
+  {
+   "name": "바른물산",
+   "type": "기업"
+  },
+  {
+   "name": "배지훈",
+   "type": "사람"
+  },
+  {
+   "name": "백승우",
+   "type": "사람"
+  },
+  {
+   "name": "베가 프로젝트",
+   "type": "프로젝트"
+  },
+  {
+   "name": "벡터 프로젝트",
+   "type": "프로젝트"
+  },
+  {
+   "name": "보안팀",
+   "type": "팀"
+  },
+  {
+   "name": "볼트웍스",
+   "type": "기업"
+  },
+  {
+   "name": "부산대 영상연구실",
+   "type": "기관"
+  },
+  {
+   "name": "비전팀",
+   "type": "팀"
+  },
+  {
+   "name": "새한항만",
+   "type": "기업"
+  },
+  {
+   "name": "서울 강남",
+   "type": "도시"
+  },
+  {
+   "name": "서울 마포",
+   "type": "도시"
+  },
+  {
+   "name": "서울시 스마트공장 지원단",
+   "type": "기관"
+  },
+  {
+   "name": "서지아",
+   "type": "사람"
+  },
+  {
+   "name": "셀텍에너지",
+   "type": "기업"
+  },
+  {
+   "name": "소라비전",
+   "type": "기업"
+  },
+  {
+   "name": "송하린",
+   "type": "사람"
+  },
+  {
+   "name": "스테레오 이미지 센서",
+   "type": "부품"
+  },
+  {
+   "name": "시리우스 프로젝트",
+   "type": "프로젝트"
+  },
+  {
+   "name": "신예린",
+   "type": "사람"
+  },
+  {
+   "name": "아틀라스 프로젝트",
+   "type": "프로젝트"
+  },
+  {
+   "name": "에코사운드",
+   "type": "기업"
+  },
+  {
+   "name": "엣지 게이트웨이",
+   "type": "부품"
+  },
+  {
+   "name": "오로라 프로젝트",
+   "type": "프로젝트"
+  },
+  {
+   "name": "오리온 프로젝트",
+   "type": "프로젝트"
+  },
+  {
+   "name": "오준혁",
+   "type": "사람"
+  },
+  {
+   "name": "유압 실린더",
+   "type": "부품"
+  },
+  {
+   "name": "윤가은",
+   "type": "사람"
+  },
+  {
+   "name": "음성팀",
+   "type": "팀"
+  },
+  {
+   "name": "이도현",
+   "type": "사람"
+  },
+  {
+   "name": "이클립스 프로젝트",
+   "type": "프로젝트"
+  },
+  {
+   "name": "이탈리아",
+   "type": "국가"
+  },
+  {
+   "name": "일본",
+   "type": "국가"
+  },
+  {
+   "name": "임도윤",
+   "type": "사람"
+  },
+  {
+   "name": "전력팀",
+   "type": "팀"
+  },
+  {
+   "name": "전하늘",
+   "type": "사람"
+  },
+  {
+   "name": "정우진",
+   "type": "사람"
+  },
+  {
+   "name": "제미니 프로젝트",
+   "type": "프로젝트"
+  },
+  {
+   "name": "제어팀",
+   "type": "팀"
+  },
+  {
+   "name": "조민호",
+   "type": "사람"
+  },
+  {
+   "name": "창원",
+   "type": "도시"
+  },
+  {
+   "name": "창원기계연구원",
+   "type": "기관"
+  },
+  {
+   "name": "청주",
+   "type": "도시"
+  },
+  {
+   "name": "촉각 센서",
+   "type": "부품"
+  },
+  {
+   "name": "최유나",
+   "type": "사람"
+  },
+  {
+   "name": "카이스트 로봇연구센터",
+   "type": "기관"
+  },
+  {
+   "name": "코메트 프로젝트",
+   "type": "프로젝트"
+  },
+  {
+   "name": "퀘이사 프로젝트",
+   "type": "프로젝트"
+  },
+  {
+   "name": "타이탄 프로젝트",
+   "type": "프로젝트"
+  },
+  {
+   "name": "판교",
+   "type": "도시"
+  },
+  {
+   "name": "펄서 프로젝트",
+   "type": "프로젝트"
+  },
+  {
+   "name": "포항공대 음성언어연구실",
+   "type": "기관"
+  },
+  {
+   "name": "품질팀",
+   "type": "팀"
+  },
+  {
+   "name": "플랫폼팀",
+   "type": "팀"
+  },
+  {
+   "name": "하모닉 감속기",
+   "type": "부품"
+  },
+  {
+   "name": "하이드로텍",
+   "type": "기업"
+  },
+  {
+   "name": "한결제약",
+   "type": "기업"
+  },
+  {
+   "name": "한국",
+   "type": "국가"
+  },
+  {
+   "name": "한국생산기술연구원",
+   "type": "기관"
+  },
+  {
+   "name": "한국인터넷진흥원",
+   "type": "기관"
+  },
+  {
+   "name": "한국전기연구원",
+   "type": "기관"
+  },
+  {
+   "name": "한서연",
+   "type": "사람"
+  },
+  {
+   "name": "홍시우",
+   "type": "사람"
+  }
+ ],
+ "relations": [
+  {
+   "head": "비전팀",
+   "relation": "위치",
+   "tail": "판교"
+  },
+  {
+   "head": "한서연",
+   "relation": "팀장",
+   "tail": "비전팀"
+  },
+  {
+   "head": "제어팀",
+   "relation": "위치",
+   "tail": "대전"
+  },
+  {
+   "head": "오준혁",
+   "relation": "팀장",
+   "tail": "제어팀"
+  },
+  {
+   "head": "플랫폼팀",
+   "relation": "위치",
+   "tail": "판교"
+  },
+  {
+   "head": "배지훈",
+   "relation": "팀장",
+   "tail": "플랫폼팀"
+  },
+  {
+   "head": "품질팀",
+   "relation": "위치",
+   "tail": "창원"
+  },
+  {
+   "head": "윤가은",
+   "relation": "팀장",
+   "tail": "품질팀"
+  },
+  {
+   "head": "데이터팀",
+   "relation": "위치",
+   "tail": "서울 강남"
+  },
+  {
+   "head": "임도윤",
+   "relation": "팀장",
+   "tail": "데이터팀"
+  },
+  {
+   "head": "보안팀",
+   "relation": "위치",
+   "tail": "서울 마포"
+  },
+  {
+   "head": "송하린",
+   "relation": "팀장",
+   "tail": "보안팀"
+  },
+  {
+   "head": "음성팀",
+   "relation": "위치",
+   "tail": "대구"
+  },
+  {
+   "head": "류세영",
+   "relation": "팀장",
+   "tail": "음성팀"
+  },
+  {
+   "head": "전력팀",
+   "relation": "위치",
+   "tail": "청주"
+  },
+  {
+   "head": "조민호",
+   "relation": "팀장",
+   "tail": "전력팀"
+  },
+  {
+   "head": "로봇설계팀",
+   "relation": "위치",
+   "tail": "대전"
+  },
+  {
+   "head": "신예린",
+   "relation": "팀장",
+   "tail": "로봇설계팀"
+  },
+  {
+   "head": "고객지원팀",
+   "relation": "위치",
+   "tail": "서울 강남"
+  },
+  {
+   "head": "전하늘",
+   "relation": "팀장",
+   "tail": "고객지원팀"
+  },
+  {
+   "head": "한서연",
+   "relation": "소속",
+   "tail": "비전팀"
+  },
+  {
+   "head": "김민재",
+   "relation": "소속",
+   "tail": "비전팀"
+  },
+  {
+   "head": "오준혁",
+   "relation": "소속",
+   "tail": "제어팀"
+  },
+  {
+   "head": "정우진",
+   "relation": "소속",
+   "tail": "제어팀"
+  },
+  {
+   "head": "배지훈",
+   "relation": "소속",
+   "tail": "플랫폼팀"
+  },
+  {
+   "head": "최유나",
+   "relation": "소속",
+   "tail": "플랫폼팀"
+  },
+  {
+   "head": "윤가은",
+   "relation": "소속",
+   "tail": "품질팀"
+  },
+  {
+   "head": "강태호",
+   "relation": "소속",
+   "tail": "품질팀"
+  },
+  {
+   "head": "임도윤",
+   "relation": "소속",
+   "tail": "데이터팀"
+  },
+  {
+   "head": "서지아",
+   "relation": "소속",
+   "tail": "데이터팀"
+  },
+  {
+   "head": "송하린",
+   "relation": "소속",
+   "tail": "보안팀"
+  },
+  {
+   "head": "문재석",
+   "relation": "소속",
+   "tail": "보안팀"
+  },
+  {
+   "head": "류세영",
+   "relation": "소속",
+   "tail": "음성팀"
+  },
+  {
+   "head": "백승우",
+   "relation": "소속",
+   "tail": "음성팀"
+  },
+  {
+   "head": "조민호",
+   "relation": "소속",
+   "tail": "전력팀"
+  },
+  {
+   "head": "이도현",
+   "relation": "소속",
+   "tail": "전력팀"
+  },
+  {
+   "head": "신예린",
+   "relation": "소속",
+   "tail": "로봇설계팀"
+  },
+  {
+   "head": "노은채",
+   "relation": "소속",
+   "tail": "로봇설계팀"
+  },
+  {
+   "head": "전하늘",
+   "relation": "소속",
+   "tail": "고객지원팀"
+  },
+  {
+   "head": "홍시우",
+   "relation": "소속",
+   "tail": "고객지원팀"
+  },
+  {
+   "head": "아틀라스 프로젝트",
+   "relation": "책임자",
+   "tail": "정우진"
+  },
+  {
+   "head": "아틀라스 프로젝트",
+   "relation": "대상제품",
+   "tail": "HB-Arm 7"
+  },
+  {
+   "head": "아틀라스 프로젝트",
+   "relation": "협력",
+   "tail": "카이스트 로봇연구센터"
+  },
+  {
+   "head": "오로라 프로젝트",
+   "relation": "책임자",
+   "tail": "김민재"
+  },
+  {
+   "head": "오로라 프로젝트",
+   "relation": "대상제품",
+   "tail": "HB-Eye 3"
+  },
+  {
+   "head": "오로라 프로젝트",
+   "relation": "협력",
+   "tail": "부산대 영상연구실"
+  },
+  {
+   "head": "네뷸라 프로젝트",
+   "relation": "책임자",
+   "tail": "최유나"
+  },
+  {
+   "head": "네뷸라 프로젝트",
+   "relation": "대상제품",
+   "tail": "HB-Cloud"
+  },
+  {
+   "head": "네뷸라 프로젝트",
+   "relation": "협력",
+   "tail": "서울시 스마트공장 지원단"
+  },
+  {
+   "head": "벡터 프로젝트",
+   "relation": "책임자",
+   "tail": "정우진"
+  },
+  {
+   "head": "벡터 프로젝트",
+   "relation": "대상제품",
+   "tail": "HB-Arm 7"
+  },
+  {
+   "head": "벡터 프로젝트",
+   "relation": "협력",
+   "tail": "창원기계연구원"
+  },
+  {
+   "head": "코메트 프로젝트",
+   "relation": "책임자",
+   "tail": "서지아"
+  },
+  {
+   "head": "코메트 프로젝트",
+   "relation": "대상제품",
+   "tail": "HB-Eye 3"
+  },
+  {
+   "head": "코메트 프로젝트",
+   "relation": "협력",
+   "tail": "부산대 영상연구실"
+  },
+  {
+   "head": "이클립스 프로젝트",
+   "relation": "책임자",
+   "tail": "문재석"
+  },
+  {
+   "head": "이클립스 프로젝트",
+   "relation": "대상제품",
+   "tail": "HB-Cloud"
+  },
+  {
+   "head": "이클립스 프로젝트",
+   "relation": "협력",
+   "tail": "한국인터넷진흥원"
+  },
+  {
+   "head": "펄서 프로젝트",
+   "relation": "책임자",
+   "tail": "강태호"
+  },
+  {
+   "head": "펄서 프로젝트",
+   "relation": "대상제품",
+   "tail": "HB-Mover"
+  },
+  {
+   "head": "펄서 프로젝트",
+   "relation": "협력",
+   "tail": "창원기계연구원"
+  },
+  {
+   "head": "퀘이사 프로젝트",
+   "relation": "책임자",
+   "tail": "김민재"
+  },
+  {
+   "head": "퀘이사 프로젝트",
+   "relation": "대상제품",
+   "tail": "HB-Mover"
+  },
+  {
+   "head": "퀘이사 프로젝트",
+   "relation": "협력",
+   "tail": "카이스트 로봇연구센터"
+  },
+  {
+   "head": "제미니 프로젝트",
+   "relation": "책임자",
+   "tail": "백승우"
+  },
+  {
+   "head": "제미니 프로젝트",
+   "relation": "대상제품",
+   "tail": "HB-Voice"
+  },
+  {
+   "head": "제미니 프로젝트",
+   "relation": "협력",
+   "tail": "포항공대 음성언어연구실"
+  },
+  {
+   "head": "루나 프로젝트",
+   "relation": "책임자",
+   "tail": "이도현"
+  },
+  {
+   "head": "루나 프로젝트",
+   "relation": "대상제품",
+   "tail": "HB-Mover"
+  },
+  {
+   "head": "루나 프로젝트",
+   "relation": "협력",
+   "tail": "한국전기연구원"
+  },
+  {
+   "head": "시리우스 프로젝트",
+   "relation": "책임자",
+   "tail": "노은채"
+  },
+  {
+   "head": "시리우스 프로젝트",
+   "relation": "대상제품",
+   "tail": "HB-Gripper"
+  },
+  {
+   "head": "시리우스 프로젝트",
+   "relation": "협력",
+   "tail": "카이스트 로봇연구센터"
+  },
+  {
+   "head": "베가 프로젝트",
+   "relation": "책임자",
+   "tail": "홍시우"
+  },
+  {
+   "head": "베가 프로젝트",
+   "relation": "대상제품",
+   "tail": "HB-Cloud"
+  },
+  {
+   "head": "베가 프로젝트",
+   "relation": "협력",
+   "tail": "서울시 스마트공장 지원단"
+  },
+  {
+   "head": "오리온 프로젝트",
+   "relation": "책임자",
+   "tail": "이도현"
+  },
+  {
+   "head": "오리온 프로젝트",
+   "relation": "대상제품",
+   "tail": "HB-Charge"
+  },
+  {
+   "head": "오리온 프로젝트",
+   "relation": "협력",
+   "tail": "한국전기연구원"
+  },
+  {
+   "head": "타이탄 프로젝트",
+   "relation": "책임자",
+   "tail": "강태호"
+  },
+  {
+   "head": "타이탄 프로젝트",
+   "relation": "대상제품",
+   "tail": "HB-Gripper"
+  },
+  {
+   "head": "타이탄 프로젝트",
+   "relation": "협력",
+   "tail": "한국생산기술연구원"
+  },
+  {
+   "head": "HB-Arm 7",
+   "relation": "핵심부품",
+   "tail": "하모닉 감속기"
+  },
+  {
+   "head": "하모닉 감속기",
+   "relation": "공급사",
+   "tail": "니덴정밀"
+  },
+  {
+   "head": "HB-Eye 3",
+   "relation": "핵심부품",
+   "tail": "스테레오 이미지 센서"
+  },
+  {
+   "head": "스테레오 이미지 센서",
+   "relation": "공급사",
+   "tail": "소라비전"
+  },
+  {
+   "head": "HB-Cloud",
+   "relation": "핵심부품",
+   "tail": "엣지 게이트웨이"
+  },
+  {
+   "head": "엣지 게이트웨이",
+   "relation": "공급사",
+   "tail": "넷브릿지"
+  },
+  {
+   "head": "HB-Mover",
+   "relation": "핵심부품",
+   "tail": "LFP 배터리 팩"
+  },
+  {
+   "head": "LFP 배터리 팩",
+   "relation": "공급사",
+   "tail": "셀텍에너지"
+  },
+  {
+   "head": "HB-Gripper",
+   "relation": "핵심부품",
+   "tail": "촉각 센서"
+  },
+  {
+   "head": "촉각 센서",
+   "relation": "공급사",
+   "tail": "소라비전"
+  },
+  {
+   "head": "HB-Voice",
+   "relation": "핵심부품",
+   "tail": "마이크 어레이"
+  },
+  {
+   "head": "마이크 어레이",
+   "relation": "공급사",
+   "tail": "에코사운드"
+  },
+  {
+   "head": "HB-Charge",
+   "relation": "핵심부품",
+   "tail": "고속 충전 모듈"
+  },
+  {
+   "head": "고속 충전 모듈",
+   "relation": "공급사",
+   "tail": "볼트웍스"
+  },
+  {
+   "head": "HB-Lift",
+   "relation": "핵심부품",
+   "tail": "유압 실린더"
+  },
+  {
+   "head": "유압 실린더",
+   "relation": "공급사",
+   "tail": "하이드로텍"
+  },
+  {
+   "head": "니덴정밀",
+   "relation": "본사국가",
+   "tail": "일본"
+  },
+  {
+   "head": "소라비전",
+   "relation": "본사국가",
+   "tail": "대만"
+  },
+  {
+   "head": "넷브릿지",
+   "relation": "본사국가",
+   "tail": "한국"
+  },
+  {
+   "head": "셀텍에너지",
+   "relation": "본사국가",
+   "tail": "독일"
+  },
+  {
+   "head": "에코사운드",
+   "relation": "본사국가",
+   "tail": "미국"
+  },
+  {
+   "head": "볼트웍스",
+   "relation": "본사국가",
+   "tail": "한국"
+  },
+  {
+   "head": "하이드로텍",
+   "relation": "본사국가",
+   "tail": "이탈리아"
+  },
+  {
+   "head": "대성자동차",
+   "relation": "도입",
+   "tail": "HB-Arm 7"
+  },
+  {
+   "head": "그린물류",
+   "relation": "도입",
+   "tail": "HB-Mover"
+  },
+  {
+   "head": "한결제약",
+   "relation": "도입",
+   "tail": "HB-Eye 3"
+  },
+  {
+   "head": "누리식품",
+   "relation": "도입",
+   "tail": "HB-Gripper"
+  },
+  {
+   "head": "새한항만",
+   "relation": "도입",
+   "tail": "HB-Lift"
+  },
+  {
+   "head": "미래전자",
+   "relation": "도입",
+   "tail": "HB-Voice"
+  },
+  {
+   "head": "바른물산",
+   "relation": "도입",
+   "tail": "HB-Charge"
+  }
+ ]
+}

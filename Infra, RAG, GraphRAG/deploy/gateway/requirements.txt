@@ -1,0 +1,5 @@
+# 게이트웨이 컨테이너에 설치할 패키지(버전은 week5/uv.lock과 같게 고정)
+fastapi==0.163.1
+uvicorn==0.54.0
+requests==2.34.2
+huggingface-hub==2.3.0

@@ -1,0 +1,51 @@
+[project]
+name = "axlab2-week5"
+version = "0.1.0"
+description = "AX연구소 2차수 수업 5: 서빙 인프라와 배포(M6), RAG 심화(M7), GraphRAG(M8) 실습"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    # 앞 수업(week0~week4)과 같은 목록: 공용 venv 하나를 함께 씀
+    "python-dotenv>=1.0",
+    "torch==2.8.0",   # RunPod 템플릿 runpod/pytorch:1.4.1-cu1281-torch280-ubuntu2204의 시스템 torch와 같게 고정
+    "transformers>=5.0",
+    "tokenizers>=0.21",
+    "tiktoken>=0.9",
+    "huggingface_hub>=0.30",
+    "accelerate>=1.0",
+    "safetensors>=0.4",
+    "sentencepiece>=0.2",
+    "protobuf>=4.0",
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "pyarrow>=26.0.0",
+    "matplotlib>=3.8",
+    "requests>=2.31",
+    "openai>=1.40",
+    # 수업 5에서 더한 것
+    "fastapi>=0.115",                # M6 게이트웨이
+    "uvicorn>=0.30",                 # M6 게이트웨이를 띄우는 서버
+    "pyyaml>=6.0",                   # M6 compose.yaml 읽기
+    "sentence-transformers>=5.0",    # M7 임베딩(bge-m3), 리랭커(bge-reranker-v2-m3)
+    "kiwipiepy>=0.21",               # M7 한국어 형태소 분석(BM25 토큰)
+    "rank-bm25>=0.2.2",              # M7 BM25 라이브러리(직접 계산한 값과 대조)
+    "networkx>=3.3",                 # M8 그래프
+    "rapidfuzz>=3.9",                # M8 이름이 비슷한 엔티티 묶기
+]
+
+[tool.uv]
+package = false
+
+# RunPod Linux(드라이버 CUDA 12.8+)와 Windows: cu128 휠, uv.lock은 함께 둠
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+# 선택 설치: M8 ex08_lightrag만 씀 → uv sync --group lightrag
+[dependency-groups]
+lightrag = [
+    "lightrag-hku>=1.5.7",
+]

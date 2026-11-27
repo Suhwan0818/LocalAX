@@ -1,0 +1,810 @@
+[
+ {
+  "q": "SEC-204 위반하면 계정이 며칠 정지돼?",
+  "gold": [
+   "D67"
+  ],
+  "answer": "7일",
+  "type": "keyword",
+  "qid": "m7q01"
+ },
+ {
+  "q": "SEC-310 기준 비밀번호 최소 길이는?",
+  "gold": [
+   "D68"
+  ],
+  "answer": "14자",
+  "type": "keyword",
+  "qid": "m7q02"
+ },
+ {
+  "q": "HR-112에서 이월 가능한 연차는 최대 며칠인가?",
+  "gold": [
+   "D69"
+  ],
+  "answer": "5일",
+  "type": "keyword",
+  "qid": "m7q03"
+ },
+ {
+  "q": "HR-207 재택 신청 마감 시각은?",
+  "gold": [
+   "D70"
+  ],
+  "answer": "18시",
+  "type": "keyword",
+  "qid": "m7q04"
+ },
+ {
+  "q": "TR-015의 1박 숙박비 상한은 얼마인가?",
+  "gold": [
+   "D71"
+  ],
+  "answer": "12만 원",
+  "type": "keyword",
+  "qid": "m7q05"
+ },
+ {
+  "q": "PU-033에 따르면 견적 비교가 필요한 계약 금액 기준은?",
+  "gold": [
+   "D72"
+  ],
+  "answer": "5천만 원",
+  "type": "keyword",
+  "qid": "m7q06"
+ },
+ {
+  "q": "HB-Gripper의 핵심 부품은 무엇인가?",
+  "gold": [
+   "D49"
+  ],
+  "answer": "촉각 센서",
+  "type": "keyword",
+  "qid": "m7q07"
+ },
+ {
+  "q": "셀텍에너지 본사는 어느 나라에 있나?",
+  "gold": [
+   "D56"
+  ],
+  "answer": "독일",
+  "type": "keyword",
+  "qid": "m7q08"
+ },
+ {
+  "q": "SEC-415 기준 접속 세션은 몇 시간 뒤 자동 종료되나?",
+  "gold": [
+   "D73"
+  ],
+  "answer": "8시간",
+  "type": "keyword",
+  "qid": "m7q09"
+ },
+ {
+  "q": "HR-305의 1인당 연간 교육비 지원 한도는?",
+  "gold": [
+   "D74"
+  ],
+  "answer": "200만 원",
+  "type": "keyword",
+  "qid": "m7q10"
+ },
+ {
+  "q": "TR-021에서 개인 차량 유류비는 km당 얼마로 정산하나?",
+  "gold": [
+   "D75"
+  ],
+  "answer": "250원",
+  "type": "keyword",
+  "qid": "m7q11"
+ },
+ {
+  "q": "SF-008의 로봇 작동 반경 출입 제한 거리는?",
+  "gold": [
+   "D76"
+  ],
+  "answer": "1.5m",
+  "type": "keyword",
+  "qid": "m7q12"
+ },
+ {
+  "q": "HB-Lift의 핵심 부품은 무엇인가?",
+  "gold": [
+   "D52"
+  ],
+  "answer": "유압 실린더",
+  "type": "keyword",
+  "qid": "m7q13"
+ },
+ {
+  "q": "에코사운드 본사는 어느 나라에 있나?",
+  "gold": [
+   "D57"
+  ],
+  "answer": "미국",
+  "type": "keyword",
+  "qid": "m7q14"
+ },
+ {
+  "q": "USB 메모리를 회사 컴퓨터에 꽂으려면 누구 허락을 받아야 해?",
+  "gold": [
+   "D67"
+  ],
+  "answer": "보안팀",
+  "type": "semantic",
+  "qid": "m7q15"
+ },
+ {
+  "q": "집에서 일하는 건 일주일에 며칠까지 가능한가?",
+  "gold": [
+   "D70"
+  ],
+  "answer": "2일",
+  "type": "semantic",
+  "qid": "m7q16"
+ },
+ {
+  "q": "암호는 얼마 주기로 바꿔야 하나?",
+  "gold": [
+   "D68"
+  ],
+  "answer": "90일",
+  "type": "semantic",
+  "qid": "m7q17"
+ },
+ {
+  "q": "신입 사원은 한 달에 휴가가 얼마나 생기나?",
+  "gold": [
+   "D69"
+  ],
+  "answer": "1일",
+  "type": "semantic",
+  "qid": "m7q18"
+ },
+ {
+  "q": "지방 사무소로 출장 갈 때 기차는 어떤 좌석을 타나?",
+  "gold": [
+   "D71"
+  ],
+  "answer": "일반실",
+  "type": "semantic",
+  "qid": "m7q19"
+ },
+ {
+  "q": "외국 업체에서 사 오는 부품은 발주 전에 어느 부서 승인이 필요해?",
+  "gold": [
+   "D72"
+  ],
+  "answer": "품질팀",
+  "type": "semantic",
+  "qid": "m7q20"
+ },
+ {
+  "q": "공급망 점검에서 가장 큰 위험으로 꼽힌 것은?",
+  "gold": [
+   "D78"
+  ],
+  "answer": "납기 지연",
+  "type": "semantic",
+  "qid": "m7q21"
+ },
+ {
+  "q": "올해 로드맵에서 영상 인식 모델로 진출하려는 시장은?",
+  "gold": [
+   "D77"
+  ],
+  "answer": "의약품 검수",
+  "type": "semantic",
+  "qid": "m7q22"
+ },
+ {
+  "q": "카메라로 물건을 알아보는 연구를 하는 팀은 어디야?",
+  "gold": [
+   "D01"
+  ],
+  "answer": "비전팀",
+  "type": "semantic",
+  "qid": "m7q23"
+ },
+ {
+  "q": "로봇 팔 움직임 제어를 맡은 팀의 팀장은?",
+  "gold": [
+   "D02"
+  ],
+  "answer": "오준혁",
+  "type": "semantic",
+  "qid": "m7q24"
+ },
+ {
+  "q": "학습용 데이터 라벨링을 담당하는 조직은 어느 지역에 있나?",
+  "gold": [
+   "D05"
+  ],
+  "answer": "서울 강남",
+  "type": "semantic",
+  "qid": "m7q25"
+ },
+ {
+  "q": "창고 운영 회사가 쓰는 우리 제품은?",
+  "gold": [
+   "D61"
+  ],
+  "answer": "HB-Mover",
+  "type": "semantic",
+  "qid": "m7q26"
+ },
+ {
+  "q": "집에서 회사 시스템에 들어갈 때 비밀번호 말고 어떤 인증이 더 필요해?",
+  "gold": [
+   "D73"
+  ],
+  "answer": "OTP",
+  "type": "semantic",
+  "qid": "m7q27"
+ },
+ {
+  "q": "외부 강의를 듣고 나면 보고서는 언제까지 내야 하나?",
+  "gold": [
+   "D74"
+  ],
+  "answer": "2주",
+  "type": "semantic",
+  "qid": "m7q28"
+ },
+ {
+  "q": "회사 차를 쓰려면 며칠 전에 예약해야 돼?",
+  "gold": [
+   "D75"
+  ],
+  "answer": "2일",
+  "type": "semantic",
+  "qid": "m7q29"
+ },
+ {
+  "q": "로봇 시험하는 곳에 들어갈 때 꼭 써야 하는 보호구는?",
+  "gold": [
+   "D76"
+  ],
+  "answer": "안전모",
+  "type": "semantic",
+  "qid": "m7q30"
+ },
+ {
+  "q": "고객사 방문 점검은 상반기에 몇 월에 하나?",
+  "gold": [
+   "D79"
+  ],
+  "answer": "4월",
+  "type": "semantic",
+  "qid": "m7q31"
+ },
+ {
+  "q": "로봇 팔 제품이 받은 국제 안전 인증은?",
+  "gold": [
+   "D80"
+  ],
+  "answer": "ISO 10218",
+  "type": "semantic",
+  "qid": "m7q32"
+ },
+ {
+  "q": "말로 내리는 명령을 알아듣는 기술을 연구하는 팀은?",
+  "gold": [
+   "D07"
+  ],
+  "answer": "음성팀",
+  "type": "semantic",
+  "qid": "m7q33"
+ },
+ {
+  "q": "충전 장비를 들여온 유통 회사는 어디야?",
+  "gold": [
+   "D66"
+  ],
+  "answer": "바른물산",
+  "type": "semantic",
+  "qid": "m7q34"
+ },
+ {
+  "q": "오로라 프로젝트의 예산은?",
+  "gold": [
+   "D32"
+  ],
+  "answer": "9억",
+  "type": "mixed",
+  "qid": "m7q35"
+ },
+ {
+  "q": "펄서 프로젝트는 몇 년에 시작했나?",
+  "gold": [
+   "D37"
+  ],
+  "answer": "2024",
+  "type": "mixed",
+  "qid": "m7q36"
+ },
+ {
+  "q": "서지아의 직급은?",
+  "gold": [
+   "D20"
+  ],
+  "answer": "연구원",
+  "type": "mixed",
+  "qid": "m7q37"
+ },
+ {
+  "q": "HB-Cloud의 핵심 부품 공급사는?",
+  "gold": [
+   "D47"
+  ],
+  "answer": "넷브릿지",
+  "type": "mixed",
+  "qid": "m7q38"
+ },
+ {
+  "q": "한결제약은 어떤 제품을 도입했나?",
+  "gold": [
+   "D62"
+  ],
+  "answer": "HB-Eye 3",
+  "type": "mixed",
+  "qid": "m7q39"
+ },
+ {
+  "q": "이클립스 프로젝트의 협력 기관은?",
+  "gold": [
+   "D36"
+  ],
+  "answer": "한국인터넷진흥원",
+  "type": "mixed",
+  "qid": "m7q40"
+ },
+ {
+  "q": "루나 프로젝트의 예산은?",
+  "gold": [
+   "D40"
+  ],
+  "answer": "10억",
+  "type": "mixed",
+  "qid": "m7q41"
+ },
+ {
+  "q": "오리온 프로젝트는 몇 년에 시작했나?",
+  "gold": [
+   "D43"
+  ],
+  "answer": "2025",
+  "type": "mixed",
+  "qid": "m7q42"
+ },
+ {
+  "q": "노은채의 직급은?",
+  "gold": [
+   "D28"
+  ],
+  "answer": "연구원",
+  "type": "mixed",
+  "qid": "m7q43"
+ },
+ {
+  "q": "새한항만은 어떤 제품을 도입했나?",
+  "gold": [
+   "D64"
+  ],
+  "answer": "HB-Lift",
+  "type": "mixed",
+  "qid": "m7q44"
+ },
+ {
+  "q": "부품 번호 HP-5883의 허용 토크는?",
+  "gold": [
+   "P001"
+  ],
+  "answer": "25.5 N·m",
+  "type": "code",
+  "qid": "m7c01"
+ },
+ {
+  "q": "HP-4517 부품 무게가 얼마야?",
+  "gold": [
+   "P002"
+  ],
+  "answer": "860 g",
+  "type": "code",
+  "qid": "m7c02"
+ },
+ {
+  "q": "HP-8768는 몇 개월마다 바꿔야 해?",
+  "gold": [
+   "P003"
+  ],
+  "answer": "3개월",
+  "type": "code",
+  "qid": "m7c03"
+ },
+ {
+  "q": "부품 번호 HP-5717의 허용 토크는?",
+  "gold": [
+   "P004"
+  ],
+  "answer": "8.5 N·m",
+  "type": "code",
+  "qid": "m7c04"
+ },
+ {
+  "q": "HP-3056 부품 무게가 얼마야?",
+  "gold": [
+   "P005"
+  ],
+  "answer": "140 g",
+  "type": "code",
+  "qid": "m7c05"
+ },
+ {
+  "q": "HP-1474는 몇 개월마다 바꿔야 해?",
+  "gold": [
+   "P006"
+  ],
+  "answer": "9개월",
+  "type": "code",
+  "qid": "m7c06"
+ },
+ {
+  "q": "부품 번호 HP-7233의 허용 토크는?",
+  "gold": [
+   "P007"
+  ],
+  "answer": "4.5 N·m",
+  "type": "code",
+  "qid": "m7c07"
+ },
+ {
+  "q": "HP-1378 부품 무게가 얼마야?",
+  "gold": [
+   "P008"
+  ],
+  "answer": "790 g",
+  "type": "code",
+  "qid": "m7c08"
+ },
+ {
+  "q": "HP-9236는 몇 개월마다 바꿔야 해?",
+  "gold": [
+   "P009"
+  ],
+  "answer": "9개월",
+  "type": "code",
+  "qid": "m7c09"
+ },
+ {
+  "q": "부품 번호 HP-9133의 허용 토크는?",
+  "gold": [
+   "P010"
+  ],
+  "answer": "10 N·m",
+  "type": "code",
+  "qid": "m7c10"
+ },
+ {
+  "q": "HP-8474 부품 무게가 얼마야?",
+  "gold": [
+   "P011"
+  ],
+  "answer": "600 g",
+  "type": "code",
+  "qid": "m7c11"
+ },
+ {
+  "q": "HP-7101는 몇 개월마다 바꿔야 해?",
+  "gold": [
+   "P012"
+  ],
+  "answer": "18개월",
+  "type": "code",
+  "qid": "m7c12"
+ },
+ {
+  "q": "부품 번호 HP-2696의 허용 토크는?",
+  "gold": [
+   "P013"
+  ],
+  "answer": "10 N·m",
+  "type": "code",
+  "qid": "m7c13"
+ },
+ {
+  "q": "HP-4716 부품 무게가 얼마야?",
+  "gold": [
+   "P014"
+  ],
+  "answer": "500 g",
+  "type": "code",
+  "qid": "m7c14"
+ },
+ {
+  "q": "HP-1614는 몇 개월마다 바꿔야 해?",
+  "gold": [
+   "P015"
+  ],
+  "answer": "12개월",
+  "type": "code",
+  "qid": "m7c15"
+ },
+ {
+  "q": "부품 번호 HP-1197의 허용 토크는?",
+  "gold": [
+   "P016"
+  ],
+  "answer": "4.5 N·m",
+  "type": "code",
+  "qid": "m7c16"
+ },
+ {
+  "q": "HP-6636 부품 무게가 얼마야?",
+  "gold": [
+   "P017"
+  ],
+  "answer": "740 g",
+  "type": "code",
+  "qid": "m7c17"
+ },
+ {
+  "q": "HP-4622는 몇 개월마다 바꿔야 해?",
+  "gold": [
+   "P018"
+  ],
+  "answer": "12개월",
+  "type": "code",
+  "qid": "m7c18"
+ },
+ {
+  "q": "부품 번호 HP-2542의 허용 토크는?",
+  "gold": [
+   "P019"
+  ],
+  "answer": "22 N·m",
+  "type": "code",
+  "qid": "m7c19"
+ },
+ {
+  "q": "HP-8219 부품 무게가 얼마야?",
+  "gold": [
+   "P020"
+  ],
+  "answer": "720 g",
+  "type": "code",
+  "qid": "m7c20"
+ },
+ {
+  "q": "HP-4943는 몇 개월마다 바꿔야 해?",
+  "gold": [
+   "P021"
+  ],
+  "answer": "18개월",
+  "type": "code",
+  "qid": "m7c21"
+ },
+ {
+  "q": "부품 번호 HP-5070의 허용 토크는?",
+  "gold": [
+   "P022"
+  ],
+  "answer": "22.5 N·m",
+  "type": "code",
+  "qid": "m7c22"
+ },
+ {
+  "q": "HP-7405 부품 무게가 얼마야?",
+  "gold": [
+   "P023"
+  ],
+  "answer": "860 g",
+  "type": "code",
+  "qid": "m7c23"
+ },
+ {
+  "q": "HP-7564는 몇 개월마다 바꿔야 해?",
+  "gold": [
+   "P024"
+  ],
+  "answer": "6개월",
+  "type": "code",
+  "qid": "m7c24"
+ },
+ {
+  "q": "부품 번호 HP-1642의 허용 토크는?",
+  "gold": [
+   "P025"
+  ],
+  "answer": "30.5 N·m",
+  "type": "code",
+  "qid": "m7c25"
+ },
+ {
+  "q": "HP-9137 부품 무게가 얼마야?",
+  "gold": [
+   "P026"
+  ],
+  "answer": "750 g",
+  "type": "code",
+  "qid": "m7c26"
+ },
+ {
+  "q": "HP-2359는 몇 개월마다 바꿔야 해?",
+  "gold": [
+   "P027"
+  ],
+  "answer": "3개월",
+  "type": "code",
+  "qid": "m7c27"
+ },
+ {
+  "q": "부품 번호 HP-5919의 허용 토크는?",
+  "gold": [
+   "P028"
+  ],
+  "answer": "22.5 N·m",
+  "type": "code",
+  "qid": "m7c28"
+ },
+ {
+  "q": "HP-9899 부품 무게가 얼마야?",
+  "gold": [
+   "P029"
+  ],
+  "answer": "560 g",
+  "type": "code",
+  "qid": "m7c29"
+ },
+ {
+  "q": "HP-3471는 몇 개월마다 바꿔야 해?",
+  "gold": [
+   "P030"
+  ],
+  "answer": "3개월",
+  "type": "code",
+  "qid": "m7c30"
+ },
+ {
+  "q": "로봇 제어기 박스 주변에 공기가 통하도록 얼마나 띄워야 해?",
+  "gold": [
+   "M01"
+  ],
+  "answer": "50cm",
+  "type": "longdoc",
+  "qid": "m7l01"
+ },
+ {
+  "q": "로봇이 어딘가에 부딪힌 다음에는 무엇을 다시 해야 하나?",
+  "gold": [
+   "M01"
+  ],
+  "answer": "원점",
+  "type": "longdoc",
+  "qid": "m7l02"
+ },
+ {
+  "q": "불량 판정 기준값을 고치고 나서 사람이 몇 개를 다시 봐야 해?",
+  "gold": [
+   "M02"
+  ],
+  "answer": "200개",
+  "type": "longdoc",
+  "qid": "m7l03"
+ },
+ {
+  "q": "검사 결과가 나오는 속도가 확 떨어지면 무엇부터 봐야 하나?",
+  "gold": [
+   "M02"
+  ],
+  "answer": "디스크",
+  "type": "longdoc",
+  "qid": "m7l04"
+ },
+ {
+  "q": "사람이 다니는 길에서 운반 로봇은 최대 얼마나 빨리 달리나?",
+  "gold": [
+   "M03"
+  ],
+  "answer": "1.2m",
+  "type": "longdoc",
+  "qid": "m7l05"
+ },
+ {
+  "q": "운반 로봇 배터리가 다 차려면 시간이 얼마나 드나?",
+  "gold": [
+   "M03"
+  ],
+  "answer": "90분",
+  "type": "longdoc",
+  "qid": "m7l06"
+ },
+ {
+  "q": "실험 원본 자료의 자동 복사본은 며칠 동안 남겨 두나?",
+  "gold": [
+   "M04"
+  ],
+  "answer": "90일",
+  "type": "longdoc",
+  "qid": "m7l07"
+ },
+ {
+  "q": "외부 기관에 실험 자료를 보내려면 누구 결재가 필요해?",
+  "gold": [
+   "M04"
+  ],
+  "answer": "연구소장",
+  "type": "longdoc",
+  "qid": "m7l08"
+ },
+ {
+  "q": "한빛로보틱스의 작년 매출액은 얼마인가?",
+  "gold": [],
+  "answer": null,
+  "type": "no_answer",
+  "qid": "m7q45"
+ },
+ {
+  "q": "해외 출장 시 항공권 좌석 등급 규정은?",
+  "gold": [],
+  "answer": null,
+  "type": "no_answer",
+  "qid": "m7q46"
+ },
+ {
+  "q": "HB-Arm 7의 판매 가격은 얼마인가?",
+  "gold": [],
+  "answer": null,
+  "type": "no_answer",
+  "qid": "m7q47"
+ },
+ {
+  "q": "사내 식당 운영 시간은?",
+  "gold": [],
+  "answer": null,
+  "type": "no_answer",
+  "qid": "m7q48"
+ },
+ {
+  "q": "한빛로보틱스 대표이사는 누구인가?",
+  "gold": [],
+  "answer": null,
+  "type": "no_answer",
+  "qid": "m7q49"
+ },
+ {
+  "q": "HB-Mover의 최대 적재 무게는?",
+  "gold": [],
+  "answer": null,
+  "type": "no_answer",
+  "qid": "m7q50"
+ },
+ {
+  "q": "신입 사원 초봉은 얼마인가?",
+  "gold": [],
+  "answer": null,
+  "type": "no_answer",
+  "qid": "m7q51"
+ },
+ {
+  "q": "부품 번호 HP-0427의 허용 토크는?",
+  "gold": [],
+  "answer": null,
+  "type": "no_answer",
+  "qid": "m7n01"
+ },
+ {
+  "q": "HP-0815 부품 가격은 얼마야?",
+  "gold": [],
+  "answer": null,
+  "type": "no_answer",
+  "qid": "m7n02"
+ },
+ {
+  "q": "HP-0093 부품은 어느 회사가 만들어?",
+  "gold": [],
+  "answer": null,
+  "type": "no_answer",
+  "qid": "m7n03"
+ }
+]
