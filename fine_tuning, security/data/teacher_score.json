@@ -1,0 +1,11 @@
+{
+ "n": 160,
+ "json_valid": 1.0,
+ "category_acc": 0.99375,
+ "priority_acc": 0.9,
+ "exact_acc": 0.89375,
+ "sample_pred": "{\"category\": \"네트워크\", \"priority\": \"보통\"}",
+ "elapsed_s": 22.3,
+ "s_per_item": 0.139,
+ "teacher": "Qwen3.5-4B-Q4_K_M.gguf"
+}

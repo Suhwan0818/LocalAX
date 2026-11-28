@@ -1,0 +1,66 @@
+[project]
+name = "axlab2-week7"
+version = "0.1.0"
+description = "AX연구소 2차수 수업 7: 에이전트 하네스 III(M12), 파인튜닝(M13), 증류와 선호학습(M14) 실습"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    # 앞 수업(week0~week6)과 같은 목록: 공용 venv 하나를 함께 씀
+    "python-dotenv>=1.0",
+    "torch==2.8.0",   # RunPod 템플릿 runpod/pytorch:1.4.1-cu1281-torch280-ubuntu2204의 시스템 torch와 같게 고정
+    "transformers>=5.0",
+    "tokenizers>=0.21",
+    "tiktoken>=0.9",
+    "huggingface_hub>=0.30",
+    "accelerate>=1.0",
+    "safetensors>=0.4",
+    "sentencepiece>=0.2",
+    "protobuf>=4.0",
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "pyarrow>=26.0.0",
+    "matplotlib>=3.8",
+    "requests>=2.31",
+    "openai>=1.40",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "pyyaml>=6.0",
+    "sentence-transformers>=5.0",
+    "kiwipiepy>=0.21",
+    "rank-bm25>=0.2.2",
+    "networkx>=3.3",
+    "rapidfuzz>=3.9",
+    "pillow>=10.0",
+    "pypdf>=5.0",
+    "pypdfium2>=4.30",
+    "rapidocr-onnxruntime>=1.4",
+    "opencv-python-headless>=4.9",
+    "pydantic>=2.8",
+    "fastmcp>=2.10",
+    "mcp>=1.10",
+    # 수업 7에서 더한 것
+    "peft>=0.17",                    # M13, M14 LoRA 어댑터 붙이기, 저장, 합치기
+    "trl>=0.23",                     # M14 GRPO 학습기
+    "datasets>=4.0",                 # M14 GRPO 학습기에 넘기는 데이터 묶음
+    "bitsandbytes>=0.47",            # M13 4비트(NF4)로 모델 올리기(QLoRA)
+]
+
+[tool.uv]
+package = false
+# OCR 패키지가 요구하는 opencv-python은 Linux에서 화면 표시용 라이브러리(libGL)를 찾음
+# → 설치하지 않고 같은 기능의 opencv-python-headless를 씀
+override-dependencies = ["opencv-python ; sys_platform == 'never'"]
+
+# RunPod Linux(드라이버 CUDA 12.8+)와 Windows: cu128 휠, uv.lock은 함께 둠
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+# 선택 설치: 수업 5 M8 ex08_lightrag만 씀 → uv sync --group lightrag
+[dependency-groups]
+lightrag = [
+    "lightrag-hku>=1.5.7",
+]

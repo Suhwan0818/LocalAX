@@ -1,0 +1,542 @@
+{
+  "image_qa": [
+    {
+      "image": "img_bar.png",
+      "q": "Which quarter has the highest revenue? Answer with the quarter only.",
+      "a": [
+        "Q4"
+      ]
+    },
+    {
+      "image": "img_bar.png",
+      "q": "Which quarter has the lowest revenue? Answer with the quarter only.",
+      "a": [
+        "Q3"
+      ]
+    },
+    {
+      "image": "img_table.png",
+      "q": "What is the Margin(%) of the East region? Answer with the number only.",
+      "a": [
+        "25.7"
+      ]
+    },
+    {
+      "image": "img_table.png",
+      "q": "How many Units did the West region sell? Answer with the number only.",
+      "a": [
+        "760"
+      ]
+    },
+    {
+      "image": "img_table.png",
+      "q": "Which region has the highest Price($)? Answer with the region name only.",
+      "a": [
+        "West"
+      ]
+    },
+    {
+      "image": "img_scene.png",
+      "q": "How many red circles are in the image? Answer with a digit only.",
+      "a": [
+        "3",
+        "three"
+      ]
+    },
+    {
+      "image": "img_scene.png",
+      "q": "How many blue squares are in the image? Answer with a digit only.",
+      "a": [
+        "2",
+        "two"
+      ]
+    },
+    {
+      "image": "img_scene.png",
+      "q": "What color are the circles? Answer with one word.",
+      "a": [
+        "red"
+      ]
+    },
+    {
+      "image": "img_bar2.png",
+      "q": "Which day has the highest signups? Answer with the day only.",
+      "a": [
+        "Fri"
+      ]
+    },
+    {
+      "image": "img_bar2.png",
+      "q": "Which day has the lowest signups? Answer with the day only.",
+      "a": [
+        "Wed"
+      ]
+    },
+    {
+      "image": "img_table2.png",
+      "q": "What is the Growth(%) of the Delta store? Answer with the number only.",
+      "a": [
+        "11.6"
+      ]
+    },
+    {
+      "image": "img_table2.png",
+      "q": "How many Items does the Bravo store have? Answer with the number only.",
+      "a": [
+        "1,870",
+        "1870"
+      ]
+    },
+    {
+      "image": "img_table2.png",
+      "q": "Which store has the highest Rent($)? Answer with the store name only.",
+      "a": [
+        "Charlie"
+      ]
+    },
+    {
+      "image": "img_scene2.png",
+      "q": "How many green triangles are in the image? Answer with a digit only.",
+      "a": [
+        "4",
+        "four"
+      ]
+    },
+    {
+      "image": "img_scene2.png",
+      "q": "How many orange squares are in the image? Answer with a digit only.",
+      "a": [
+        "3",
+        "three"
+      ]
+    },
+    {
+      "image": "img_scene2.png",
+      "q": "What color are the triangles? Answer with one word.",
+      "a": [
+        "green"
+      ]
+    }
+  ],
+  "resolution_probe": {
+    "image": "img_table.png",
+    "q": "What is the Price($) of the Central region? Answer with the number only.",
+    "a": [
+      "19.40",
+      "19.4"
+    ]
+  },
+  "pages": [
+    "regional sales units price margin",
+    "model benchmark params vram tokens per second",
+    "quarterly revenue bar chart",
+    "monthly active users line chart",
+    "warranty policy",
+    "data retention",
+    "shipping rules",
+    "security contact",
+    "office hours",
+    "spare parts price list",
+    "department staff budget turnover",
+    "server inventory cores ram disk",
+    "support tickets by channel bar chart",
+    "average api latency line chart",
+    "parking policy",
+    "travel expenses",
+    "remote work",
+    "training budget",
+    "printer support",
+    "accessory price list"
+  ],
+  "doc_qa": [
+    {
+      "page": 1,
+      "kind": "text_table",
+      "q": "What is the Margin(%) of the South region?",
+      "a": [
+        "18.4"
+      ]
+    },
+    {
+      "page": 1,
+      "kind": "text_table",
+      "q": "How many Units did the Central region sell?",
+      "a": [
+        "1,310",
+        "1310"
+      ]
+    },
+    {
+      "page": 1,
+      "kind": "text_table",
+      "q": "What is the Price($) of the North region?",
+      "a": [
+        "18.50",
+        "18.5"
+      ]
+    },
+    {
+      "page": 2,
+      "kind": "scan_table",
+      "q": "What is the VRAM(GB) of Atlas-L?",
+      "a": [
+        "19.8"
+      ]
+    },
+    {
+      "page": 2,
+      "kind": "scan_table",
+      "q": "What is the Tokens/s of Atlas-M?",
+      "a": [
+        "96"
+      ]
+    },
+    {
+      "page": 2,
+      "kind": "scan_table",
+      "q": "How many Params(B) does Atlas-XL have?",
+      "a": [
+        "27"
+      ]
+    },
+    {
+      "page": 3,
+      "kind": "chart",
+      "q": "Which quarter has the highest revenue in the bar chart?",
+      "a": [
+        "Q4"
+      ]
+    },
+    {
+      "page": 3,
+      "kind": "chart",
+      "q": "Which quarter has the lowest revenue in the bar chart?",
+      "a": [
+        "Q3"
+      ]
+    },
+    {
+      "page": 4,
+      "kind": "chart",
+      "q": "In which month is the line chart value the highest?",
+      "a": [
+        "May"
+      ]
+    },
+    {
+      "page": 10,
+      "kind": "scan_table",
+      "q": "What is the price of the Board part in dollars?",
+      "a": [
+        "129"
+      ]
+    },
+    {
+      "page": 11,
+      "kind": "text_table",
+      "q": "What is the Budget($K) of the Research department?",
+      "a": [
+        "2,240",
+        "2240"
+      ]
+    },
+    {
+      "page": 11,
+      "kind": "text_table",
+      "q": "How many Staff does the Support department have?",
+      "a": [
+        "63"
+      ]
+    },
+    {
+      "page": 11,
+      "kind": "text_table",
+      "q": "What is the Turnover(%) of the Legal department?",
+      "a": [
+        "4.2"
+      ]
+    },
+    {
+      "page": 12,
+      "kind": "scan_table",
+      "q": "What is the RAM(GB) of Kestrel?",
+      "a": [
+        "256"
+      ]
+    },
+    {
+      "page": 12,
+      "kind": "scan_table",
+      "q": "How many Cores does Mako have?",
+      "a": [
+        "48"
+      ]
+    },
+    {
+      "page": 12,
+      "kind": "scan_table",
+      "q": "What is the Disk(TB) of Hydra?",
+      "a": [
+        "30"
+      ]
+    },
+    {
+      "page": 13,
+      "kind": "chart",
+      "q": "Which channel has the most tickets in the bar chart?",
+      "a": [
+        "Chat"
+      ]
+    },
+    {
+      "page": 13,
+      "kind": "chart",
+      "q": "Which channel has the fewest tickets in the bar chart?",
+      "a": [
+        "Phone"
+      ]
+    },
+    {
+      "page": 14,
+      "kind": "chart",
+      "q": "In which month is the line chart value the lowest?",
+      "a": [
+        "Sep"
+      ]
+    },
+    {
+      "page": 20,
+      "kind": "scan_table",
+      "q": "What is the price of the Headset item in dollars?",
+      "a": [
+        "89"
+      ]
+    }
+  ],
+  "retrieval": [
+    {
+      "q": "How long is the battery warranty?",
+      "page": 5,
+      "a": [
+        "18"
+      ]
+    },
+    {
+      "q": "How many days is customer telemetry kept?",
+      "page": 6,
+      "a": [
+        "90"
+      ]
+    },
+    {
+      "q": "How much does express delivery cost?",
+      "page": 7,
+      "a": [
+        "12"
+      ]
+    },
+    {
+      "q": "What extension should I call to report a vulnerability?",
+      "page": 8,
+      "a": [
+        "4471"
+      ]
+    },
+    {
+      "q": "What time does the Busan branch open?",
+      "page": 9,
+      "a": [
+        "08:30",
+        "8:30"
+      ]
+    },
+    {
+      "q": "How much VRAM does Atlas-L need?",
+      "page": 2,
+      "a": [
+        "19.8"
+      ]
+    },
+    {
+      "q": "What is the price of the BD-77 board?",
+      "page": 10,
+      "a": [
+        "129"
+      ]
+    },
+    {
+      "q": "Which quarter had the highest revenue?",
+      "page": 3,
+      "a": [
+        "Q4"
+      ]
+    },
+    {
+      "q": "What is the margin of the East region?",
+      "page": 1,
+      "a": [
+        "25.7"
+      ]
+    },
+    {
+      "q": "How many monthly active users were there in May?",
+      "page": 4,
+      "a": [
+        "5.5"
+      ]
+    },
+    {
+      "q": "How much does a monthly parking pass cost?",
+      "page": 15,
+      "a": [
+        "45"
+      ]
+    },
+    {
+      "q": "What is the daily meal allowance for business travel?",
+      "page": 16,
+      "a": [
+        "60"
+      ]
+    },
+    {
+      "q": "How many days per week can staff work remotely?",
+      "page": 17,
+      "a": [
+        "2"
+      ]
+    },
+    {
+      "q": "What is the annual training budget per employee?",
+      "page": 18,
+      "a": [
+        "1,200",
+        "1200"
+      ]
+    },
+    {
+      "q": "Which floor is the color printer on?",
+      "page": 19,
+      "a": [
+        "5"
+      ]
+    },
+    {
+      "q": "How many cores does the Mako server have?",
+      "page": 12,
+      "a": [
+        "48"
+      ]
+    },
+    {
+      "q": "What is the price of the HS-09 headset?",
+      "page": 20,
+      "a": [
+        "89"
+      ]
+    },
+    {
+      "q": "Which channel received the most support tickets?",
+      "page": 13,
+      "a": [
+        "Chat"
+      ]
+    },
+    {
+      "q": "What is the staff turnover of the Legal department?",
+      "page": 11,
+      "a": [
+        "4.2"
+      ]
+    },
+    {
+      "q": "What was the average API latency in December?",
+      "page": 14,
+      "a": [
+        "194"
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "image": "form_receipt.png",
+      "schema": "Receipt",
+      "answer": {
+        "store": "CAFE NORTHWIND",
+        "date": "2026-09-14",
+        "receipt_no": "R-58213",
+        "items": [
+          {
+            "name": "Americano",
+            "qty": 2,
+            "amount": 9.0
+          },
+          {
+            "name": "Bagel",
+            "qty": 1,
+            "amount": 3.5
+          },
+          {
+            "name": "Orange Juice",
+            "qty": 1,
+            "amount": 4.25
+          }
+        ],
+        "total": 16.75,
+        "card_last4": null
+      }
+    },
+    {
+      "image": "form_application.png",
+      "schema": "Application",
+      "answer": {
+        "applicant": "Minji Park",
+        "department": "Vision Lab",
+        "item": "RTX 4090 workstation",
+        "quantity": 2,
+        "needed_by": "2026-11-03",
+        "approver": null
+      }
+    },
+    {
+      "image": "form_receipt2.png",
+      "schema": "Receipt",
+      "answer": {
+        "store": "BAKERY SOUTHGATE",
+        "date": "2026-10-02",
+        "receipt_no": "R-60477",
+        "items": [
+          {
+            "name": "Croissant",
+            "qty": 3,
+            "amount": 7.5
+          },
+          {
+            "name": "Latte",
+            "qty": 2,
+            "amount": 9.0
+          },
+          {
+            "name": "Muffin",
+            "qty": 1,
+            "amount": 3.25
+          }
+        ],
+        "total": 19.75,
+        "card_last4": null
+      }
+    },
+    {
+      "image": "form_application2.png",
+      "schema": "Application",
+      "answer": {
+        "applicant": "Joon Lee",
+        "department": "Data Platform",
+        "item": "NVMe SSD 4TB",
+        "quantity": 6,
+        "needed_by": "2026-12-15",
+        "approver": null
+      }
+    }
+  ]
+}

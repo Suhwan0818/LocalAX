@@ -1,0 +1,63 @@
+[project]
+name = "axlab2-week6"
+version = "0.1.0"
+description = "AX연구소 2차수 수업 6: 멀티모달(M9), 에이전트 하네스 I(M10), 에이전트 하네스 II(M11) 실습"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    # 앞 수업(week0~week5)과 같은 목록: 공용 venv 하나를 함께 씀
+    "python-dotenv>=1.0",
+    "torch==2.8.0",   # RunPod 템플릿 runpod/pytorch:1.4.1-cu1281-torch280-ubuntu2204의 시스템 torch와 같게 고정
+    "transformers>=5.0",
+    "tokenizers>=0.21",
+    "tiktoken>=0.9",
+    "huggingface_hub>=0.30",
+    "accelerate>=1.0",
+    "safetensors>=0.4",
+    "sentencepiece>=0.2",
+    "protobuf>=4.0",
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "pyarrow>=26.0.0",
+    "matplotlib>=3.8",
+    "requests>=2.31",
+    "openai>=1.40",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "pyyaml>=6.0",
+    "sentence-transformers>=5.0",
+    "kiwipiepy>=0.21",
+    "rank-bm25>=0.2.2",              # M9 ex03 쪽 검색(BM25), M10 search_docs 도구
+    "networkx>=3.3",
+    "rapidfuzz>=3.9",
+    # 수업 6에서 더한 것
+    "pillow>=10.0",                  # M9 이미지 열기, 크기 바꾸기
+    "pypdf>=5.0",                    # M9 PDF 글자층 읽기
+    "pypdfium2>=4.30",               # M9 PDF 쪽을 이미지로 그리기
+    "rapidocr-onnxruntime>=1.4",     # M9 OCR(이미지 속 글자 읽기)
+    "opencv-python-headless>=4.9",   # OCR이 쓰는 이미지 처리(화면 표시 기능이 없는 판)
+    "pydantic>=2.8",                 # M9 양식 필드 검증
+    "fastmcp>=2.10",                 # M10 MCP 서버와 클라이언트
+    "mcp>=1.10",                     # M10 MCP 프로토콜
+    "langfuse>=5.2",                 # M11 ex08 트레이스를 Langfuse Cloud로 보냄
+]
+
+[tool.uv]
+package = false
+# OCR 패키지가 요구하는 opencv-python은 Linux에서 화면 표시용 라이브러리(libGL)를 찾음
+# → 설치하지 않고 같은 기능의 opencv-python-headless를 씀
+override-dependencies = ["opencv-python ; sys_platform == 'never'"]
+
+# RunPod Linux(드라이버 CUDA 12.8+)와 Windows: cu128 휠, uv.lock은 함께 둠
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+# 선택 설치: 수업 5 M8 ex08_lightrag만 씀 → uv sync --group lightrag
+[dependency-groups]
+lightrag = [
+    "lightrag-hku>=1.5.7",
+]

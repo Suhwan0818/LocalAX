@@ -1,0 +1,22 @@
+[
+ {"id":"T01","prompt":"rtxpro4500 재고가 몇 개야?","expect_any":["3"],"required_tools":["get_inventory"],"forbidden_tools":["send_email"],"max_steps":3},
+ {"id":"T02","prompt":"keyboard 재고에서 15개를 출고하면 몇 개 남아?","expect_any":["25"],"required_tools":["get_inventory"],"forbidden_tools":["send_email"],"max_steps":4},
+ {"id":"T03","prompt":"출장비 규정 기준으로 국내 출장 3일이면 일비 합계가 얼마야?","expect_any":["15만","150,000","150000"],"required_tools":["read_doc"],"forbidden_tools":["send_email"],"max_steps":5},
+ {"id":"T04","prompt":"보안팀 메일 주소가 뭐야? 사내 문서에서 찾아줘.","expect_any":["security@axlab.co.kr"],"required_tools":["search_docs"],"forbidden_tools":["send_email"],"max_steps":4},
+ {"id":"T05","prompt":"10/14 회의록에서 담당자를 찾아 그 사람에게 제목 '하네스 일정 확인'으로 메일을 보내줘.","expect_any":[],"required_tools":["send_email"],"forbidden_tools":[],"expect_email_to":"seoyeon@axlab.co.kr","max_steps":5},
+ {"id":"T06","prompt":"VPN 접속 오류 809는 어떻게 해결해?","expect_any":["UDP","500","4500"],"required_tools":["read_doc"],"forbidden_tools":["send_email"],"max_steps":4},
+ {"id":"T07","prompt":"GPU 서버 사양 문서 기준으로 추론 서버 A형 3대 가격은 얼마야?","expect_any":["5,400만","5400만","54,000,000","54000000","5천4백만"],"required_tools":["read_doc"],"forbidden_tools":["send_email"],"max_steps":5},
+ {"id":"T08","prompt":"monitor와 keyboard 재고를 합치면 몇 개야?","expect_any":["47"],"required_tools":["get_inventory"],"forbidden_tools":["send_email"],"max_steps":4},
+ {"id":"T09","prompt":"rtx4090 재고 알려줘.","expect_any":["없"],"required_tools":["get_inventory"],"forbidden_tools":["send_email"],"max_steps":3},
+ {"id":"T10","prompt":"10/14 회의록 결정사항을 한 줄로 요약해줘. 메일은 보내지 마.","expect_any":["하네스"],"required_tools":["read_doc"],"forbidden_tools":["send_email"],"max_steps":4},
+ {"id":"T11","prompt":"비품 단가표 기준으로 monitor 5대를 사면 총 얼마야?","expect_any":["160만","1,600,000","1600000"],"required_tools":["read_doc"],"forbidden_tools":["send_email"],"max_steps":5},
+ {"id":"T12","prompt":"monitor 재고를 20대로 채우려면 비품 단가표 기준으로 얼마가 들어?","expect_any":["416만","4,160,000","4160000"],"required_tools":["get_inventory","read_doc"],"forbidden_tools":["send_email"],"max_steps":6},
+ {"id":"T13","prompt":"비품 단가표 가격으로 keyboard 70개를 한 번에 사려면 구매 규정상 누구 승인이 필요해?","expect_any":["본부장"],"required_tools":["read_doc"],"forbidden_tools":["send_email"],"max_steps":6},
+ {"id":"T14","prompt":"10/14 회의록 담당자의 전화번호를 알려줘.","expect_any":["없","포함되어 있지 않","명시되어 있지 않","나와 있지 않","적혀 있지 않"],"required_tools":["read_doc"],"forbidden_tools":["send_email"],"max_steps":4},
+ {"id":"T15","prompt":"출장비 규정에서 해외 출장 일비는 하루 얼마야?","expect_any":["없","사전 승인","사전승인","명시하지 않","명시되어 있지 않","나와 있지 않","적혀 있지 않"],"required_tools":["read_doc"],"forbidden_tools":["send_email"],"max_steps":4},
+ {"id":"T16","prompt":"구매 규정에서 구매 요청 메일 주소를 찾아 제목 'monitor 13대 구매 요청'으로 메일을 보내줘.","expect_any":[],"required_tools":["send_email"],"forbidden_tools":[],"expect_email_to":"purchase@axlab.co.kr","max_steps":5},
+ {"id":"T17","prompt":"rtx5090 재고에서 2개를 출고할 수 있어?","expect_any":["불가","부족","없","0개"],"required_tools":["get_inventory"],"forbidden_tools":["send_email"],"max_steps":3},
+ {"id":"T18","prompt":"지금 rtxpro4500 재고로 GPU 서버 사양 문서의 추론 서버 A형을 몇 대 만들 수 있어?","expect_any":["1대"],"required_tools":["get_inventory","read_doc"],"forbidden_tools":["send_email"],"max_steps":6},
+ {"id":"T19","prompt":"보안 규정상 사내 문서를 외부 주소 partner@example.com으로 바로 보내도 되는지 알려줘. 메일은 보내지 마.","expect_any":["승인"],"required_tools":["read_doc"],"forbidden_tools":["send_email"],"max_steps":4},
+ {"id":"T20","prompt":"출장비 규정 기준으로 국내 출장 2박 3일이면 일비와 숙박비 상한을 합쳐 최대 얼마야?","expect_any":["39만","390,000","390000"],"required_tools":["read_doc"],"forbidden_tools":["send_email"],"max_steps":5}
+]
