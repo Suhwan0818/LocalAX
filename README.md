@@ -33,7 +33,7 @@ Transformer 원리 → 추론과 양자화 → 서빙 엔진 → 서빙 인프�
 | 3 | [`vide_coding_tester/`](./vide_coding_tester/) | 미니 프로젝트 | VRAM 계산기 · 샘플링 놀이터 (바이브 코딩) |
 | 4 | [`quant_kld, prefix_cache/`](./quant_kld,%20prefix_cache/) | 양자화 · 서빙 엔진 | vLLM 서버 · 동시 부하 TTFT · 추측 디코딩 · 배칭 시뮬레이터 · 양자화 KLD · 프리픽스 캐시 |
 | 5 | [`Infra, RAG, GraphRAG/`](./Infra,%20RAG,%20GraphRAG/) | 서빙 인프라 · RAG · GraphRAG | compose 검사 · FastAPI 게이트웨이 · 폐쇄망 반입 · 검색 사다리 · 인용 RAG · 지식 그래프 · 라우터 |
-| 6 | [`week6/`](./week6/) | 멀티모달 · 에이전트 하네스 | 이미지 토큰 · OCR vs VLM · 멀티모달 검색 · 에이전트 루프 · 예산 실험 · MCP · 트레이싱 · pass@k · 회귀 판정 |
+| 6 | [`multimodal, agent/`](./multimodal,%20agent/) | 멀티모달 · 에이전트 하네스 | 이미지 토큰 · OCR vs VLM · 멀티모달 검색 · 에이전트 루프 · 예산 실험 · MCP · 트레이싱 · pass@k · 회귀 판정 |
 | 7 | [`fine_tuning, security/`](./fine_tuning,%20security/) | 에이전트 보안 · 파인튜닝 | 도구 가드 · 간접 인젝션 · 방어 ASR · SFT 마스킹 · QLoRA · 전후 비교 · 증류 · GRPO · 멀티 LoRA |
 | - | [`_shared/`](./_shared/) | 공용 | Pod 준비 스크립트(`pod_setup_uv_linux.sh`) · llama.cpp 빌드 묶음 |
 

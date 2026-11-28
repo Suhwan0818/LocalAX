@@ -3,7 +3,7 @@
 이미지와 PDF를 읽는 **멀티모달**(M9)부터 프레임워크 없이 짜는 **에이전트 루프**(M10), 그리고 그 에이전트를 **추적하고 평가하는 하네스**(M11)까지 다루는 실습 폴더입니다.
 `_q.py` 파일의 TODO는 모두 채워 둔 상태. 복습할 때는 TODO 자리만 지우고 다시 짜 보면 됨.
 
-- 실행 위치는 Pod의 `/workspace/ax_courses/week6`
+- Pod에서는 교재 zip을 풀면 폴더 이름이 `week6` → 실행 위치는 `/workspace/ax_courses/week6`
 - Pod 접속, 준비, 모델 다운로드, 막혔을 때 대처는 [README_LINUX.md](./README_LINUX.md)에 자세히 있음
 - 도구 계약(인자 조건, 오류 봉투 꼴)은 [TOOLS.md](./TOOLS.md)
 - 파이썬 실행은 모두 `pyc 파일명`
